@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <rect width="320" height="320" fill="#f3ece1"/>
+  <rect x="0" y="210" width="320" height="110" fill="#caa274"/>
+  <rect x="0" y="210" width="320" height="7" fill="#b88c5c"/>
+  <!-- sombra coerente para a direita -->
+  <ellipse cx="186" cy="232" rx="64" ry="11" fill="#00000022"/>
+  <!-- pires -->
+  <ellipse cx="160" cy="232" rx="78" ry="18" fill="#ffffff"/>
+  <ellipse cx="160" cy="230" rx="78" ry="16" fill="#e9e4da"/>
+  <!-- xícara -->
+  <path d="M112 150 h96 l-8 70 a40 14 0 0 1 -80 0 Z" fill="#ffffff"/>
+  <ellipse cx="160" cy="150" rx="48" ry="13" fill="#6f4a2f"/>
+  <!-- alça -->
+  <path d="M208 168 q34 6 24 40 q-6 18 -26 16" fill="none" stroke="#ffffff" stroke-width="12"/>
+  <!-- vapor -->
+  <path d="M150 120 q10 -14 0 -28 M170 116 q10 -14 0 -28" fill="none" stroke="#d8d2c6" stroke-width="5" stroke-linecap="round"/>
+</svg>

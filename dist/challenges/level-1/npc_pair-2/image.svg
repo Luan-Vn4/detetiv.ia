@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <rect width="320" height="320" fill="#eef0e6"/>
+  <!-- mesa -->
+  <rect x="0" y="232" width="320" height="88" fill="#d9b487"/>
+  <rect x="0" y="232" width="320" height="8" fill="#c79f6f"/>
+  <!-- sombra (cai para a direita, coerente) -->
+  <ellipse cx="186" cy="250" rx="70" ry="12" fill="#00000022"/>
+  <!-- vaso -->
+  <path d="M120 250 l12 -52 h56 l12 52 Z" fill="#c96f4a"/>
+  <rect x="118" y="240" width="84" height="12" rx="4" fill="#b85e3a"/>
+  <!-- caule -->
+  <rect x="156" y="120" width="8" height="100" fill="#5a8a3c"/>
+  <!-- folhas (repetição com leves variações = natural) -->
+  <g fill="#6fae45">
+    <ellipse cx="120" cy="150" rx="34" ry="16" transform="rotate(-18 120 150)"/>
+    <ellipse cx="200" cy="150" rx="34" ry="16" transform="rotate(18 200 150)"/>
+    <ellipse cx="116" cy="186" rx="32" ry="15" transform="rotate(-12 116 186)"/>
+    <ellipse cx="204" cy="184" rx="33" ry="15" transform="rotate(14 204 184)"/>
+    <ellipse cx="160" cy="112" rx="20" ry="30"/>
+  </g>
+  <g fill="#5b9a38">
+    <ellipse cx="138" cy="168" rx="26" ry="12" transform="rotate(-22 138 168)"/>
+    <ellipse cx="182" cy="166" rx="26" ry="12" transform="rotate(22 182 166)"/>
+  </g>
+</svg>

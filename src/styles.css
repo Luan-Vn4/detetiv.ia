@@ -1,0 +1,381 @@
+/* ===========================================================================
+   Estética: GBA / Pokémon, cores pastel, pixelado, tela horizontal.
+   CLT: layout limpo, alto contraste no texto, nada decorativo supérfluo.
+   =========================================================================== */
+
+:root {
+  /* Paleta pastel (estilo cartucho GBA) */
+  --c-grass: #a8d8a0;
+  --c-grass-2: #8cc888;
+  --c-sand: #e8d8a8;
+  --c-ink: #2b2b3a; /* texto principal, bem legível */
+  --c-paper: #f7f3e3; /* fundo de balões/cartões */
+  --c-frame: #38566a; /* moldura azul-acinzentada */
+  --c-frame-2: #6d9bb3;
+  --c-accent: #e86a6a; /* herói / alerta IA */
+  --c-good: #4caf7d; /* acerto / confiável */
+  --c-bad: #d9534f; /* erro */
+  --c-bar: #c44;
+
+  /* 0..1 — quanto o jogador está alienado. Controla os efeitos. */
+  --alienation: 0;
+
+  font-family: "VT323", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: #1b1b24;
+  color: var(--c-ink);
+  overflow: hidden;
+}
+
+/* Renderização pixelada em todo lugar (sem suavização) */
+canvas,
+img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---- Contêiner principal: proporção 3:2 horizontal (GBA) ---- */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A distorção da alienação é aplicada aqui, de forma GRADUAL via var(--alienation) */
+  filter:
+    saturate(calc(1 - var(--alienation) * 0.5))
+    hue-rotate(calc(var(--alienation) * 18deg))
+    contrast(calc(1 + var(--alienation) * 0.25));
+  transition: filter 0.6s linear;
+}
+
+/* Tremor sutil que só aparece com alienação alta */
+@keyframes glitch-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(calc(var(--alienation) * -2px), calc(var(--alienation) * 1px)); }
+  50% { transform: translate(calc(var(--alienation) * 2px), calc(var(--alienation) * -1px)); }
+  75% { transform: translate(calc(var(--alienation) * -1px), calc(var(--alienation) * 2px)); }
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, 177.78vh); /* 16:9 max para folga; conteúdo é 3:2 centralizado */
+  max-width: 1024px;
+  aspect-ratio: 3 / 2;
+  background: #000;
+  border: 6px solid var(--c-frame);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px #20303c, 0 10px 40px rgba(0, 0, 0, 0.6);
+  animation: glitch-shake 0.18s steps(2) infinite;
+}
+
+/* Faixas de varredura/ruído que ficam mais fortes com a alienação */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.0) 0px,
+    rgba(0, 0, 0, 0.0) 2px,
+    rgba(255, 0, 80, 0.06) 3px,
+    rgba(0, 0, 0, 0.0) 4px
+  );
+  opacity: var(--alienation);
+  mix-blend-mode: screen;
+}
+
+/* ---- Overworld (canvas pixelado escalado) ---- */
+#overworld-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Caixas de texto / balões estilo Pokémon ---- */
+.textbox {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 4%;
+  background: var(--c-paper);
+  border: 4px solid var(--c-frame);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: clamp(16px, 3.2vh, 30px);
+  line-height: 1.15;
+  color: var(--c-ink);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.textbox .speaker {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55em;
+  color: var(--c-frame);
+  display: block;
+  margin-bottom: 8px;
+}
+.textbox .hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7em;
+  color: var(--c-frame-2);
+  text-align: right;
+}
+
+/* ---- HUD (topo): tempo, pontos, barra de alienação ---- */
+.hud {
+  position: absolute;
+  top: 2.5%;
+  left: 3%;
+  right: 3%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(8px, 1.6vh, 14px);
+  color: var(--c-paper);
+  text-shadow: 1px 1px 0 #000;
+  pointer-events: none;
+}
+.hud .chip {
+  background: rgba(43, 43, 58, 0.82);
+  border: 2px solid var(--c-frame-2);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.hud .alien-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud .alien-bar {
+  flex: 1;
+  height: 14px;
+  background: rgba(43, 43, 58, 0.82);
+  border: 2px solid var(--c-frame-2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.hud .alien-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #b65cc4, var(--c-bar));
+  transition: width 0.5s ease;
+}
+
+/* ---- Painel central genérico (feed, feedback, telas) ---- */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 4% 5%;
+  background: linear-gradient(180deg, var(--c-grass), var(--c-grass-2));
+}
+
+/* ---- Cartão de "rede social" (feed) ---- */
+.feed-card {
+  width: min(46%, 360px);
+  background: var(--c-paper);
+  border: 4px solid var(--c-frame);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 0 #20303c;
+}
+.feed-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: clamp(14px, 2.6vh, 22px);
+  border-bottom: 2px solid #ddd;
+}
+.feed-head .avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-frame-2);
+  flex: none;
+}
+.feed-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+}
+.feed-img-wrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.feed-caption {
+  padding: 8px 10px;
+  font-size: clamp(14px, 2.4vh, 20px);
+}
+
+/* A pergunta-tarefa fica à direita do post (palavra + imagem juntas) */
+.feed-layout {
+  display: flex;
+  gap: 4%;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.task {
+  width: min(34%, 280px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--c-ink);
+}
+.task h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(11px, 2vh, 16px);
+  line-height: 1.4;
+  background: var(--c-paper);
+  border: 3px solid var(--c-frame);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* ---- Botões (ícone + rótulo curto = Múltiplas Representações) ---- */
+.btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(10px, 1.9vh, 15px);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.05s;
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+.btn .ico {
+  font-size: 1.4em;
+  flex: none;
+}
+.btn-trust {
+  background: var(--c-good);
+}
+.btn-report {
+  background: var(--c-accent);
+}
+.btn-next {
+  background: var(--c-frame);
+}
+
+/* ---- Feedback: marcadores colados nas regiões suspeitas ---- */
+.marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.marker .ring {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--c-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.marker .label {
+  position: absolute;
+  left: 50%;
+  top: 110%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--c-ink);
+  color: #fff;
+  font-size: clamp(11px, 1.8vh, 16px);
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.marker .label::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: var(--c-ink);
+}
+
+/* ---- Banners de veredito ---- */
+.verdict {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(12px, 2.4vh, 20px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #fff;
+}
+.verdict.ok { background: var(--c-good); }
+.verdict.no { background: var(--c-bad); }
+
+.explain {
+  max-width: 620px;
+  background: var(--c-paper);
+  border: 3px solid var(--c-frame);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: clamp(15px, 2.6vh, 22px);
+  line-height: 1.25;
+}
+
+/* ---- Telas (título / level up / fim) ---- */
+.bigscreen {
+  text-align: center;
+  color: var(--c-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.bigscreen h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(20px, 5vh, 44px);
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--c-frame);
+  letter-spacing: 2px;
+}
+.bigscreen p {
+  font-size: clamp(16px, 3vh, 26px);
+  max-width: 640px;
+}
+.bigscreen .start {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(11px, 2vh, 16px);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-emoji { font-size: clamp(48px, 12vh, 110px); }

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <rect width="320" height="200" fill="#bfe0f0"/>
+  <rect y="200" width="320" height="120" fill="#5fae53"/>
+  <rect y="200" width="320" height="120" fill="none"/>
+  <!-- SOL no canto SUPERIOR DIREITO (luz vem da direita) -->
+  <circle cx="286" cy="40" r="22" fill="#ffe27a"/>
+  <g stroke="#ffe27a" stroke-width="4"><path d="M286 6 v-0"/><path d="M252 40 h-6"/><path d="M262 16 l-4 -4"/></g>
+  <!-- SOMBRA apontando para a ESQUERDA (incoerente com a luz) -->
+  <ellipse cx="96" cy="286" rx="60" ry="14" fill="#00000033"/>
+  <!-- jogador -->
+  <g>
+    <!-- camisa -->
+    <rect x="138" y="150" width="50" height="70" rx="10" fill="#e23b3b"/>
+    <!-- cabeça -->
+    <circle cx="163" cy="128" r="22" fill="#e8b58a"/>
+    <path d="M143 122 q20 -26 40 0 q-20 -12 -40 0 Z" fill="#3a2a1a"/>
+    <!-- perna -->
+    <rect x="146" y="218" width="14" height="60" fill="#2a2a3a"/>
+    <rect x="168" y="218" width="14" height="60" fill="#2a2a3a"/>
+    <!-- braço esquerdo -->
+    <rect x="120" y="158" width="14" height="48" rx="6" fill="#e8b58a" transform="rotate(20 127 182)"/>
+    <!-- braço direito ERGUIDO com mão de muitos dedos -->
+    <rect x="192" y="150" width="14" height="46" rx="6" fill="#e8b58a" transform="rotate(-26 199 173)"/>
+    <g fill="#e8b58a">
+      <ellipse cx="232" cy="214" rx="14" ry="11"/>
+      <rect x="220" y="190" width="7" height="22" rx="3"/>
+      <rect x="229" y="186" width="7" height="26" rx="3"/>
+      <rect x="238" y="188" width="7" height="24" rx="3"/>
+      <rect x="247" y="194" width="7" height="20" rx="3"/>
+      <rect x="255" y="202" width="7" height="16" rx="3"/>
+    </g>
+  </g>
+</svg>

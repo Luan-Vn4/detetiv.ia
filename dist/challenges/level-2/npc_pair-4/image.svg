@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <rect width="320" height="320" fill="#e7f0d8"/>
+  <rect y="230" width="320" height="90" fill="#9ec06a"/>
+  <!-- sombra coerente -->
+  <ellipse cx="160" cy="262" rx="92" ry="16" fill="#00000022"/>
+  <!-- corpo -->
+  <ellipse cx="160" cy="210" rx="86" ry="52" fill="#caa06a"/>
+  <!-- patas -->
+  <rect x="104" y="240" width="22" height="34" rx="8" fill="#b8905c"/>
+  <rect x="138" y="244" width="22" height="32" rx="8" fill="#b8905c"/>
+  <rect x="168" y="244" width="22" height="32" rx="8" fill="#b8905c"/>
+  <rect x="200" y="240" width="22" height="34" rx="8" fill="#b8905c"/>
+  <!-- cabeça -->
+  <circle cx="160" cy="150" r="56" fill="#d9b074"/>
+  <!-- orelhas (duas, simétricas) -->
+  <ellipse cx="112" cy="116" rx="18" ry="34" transform="rotate(-22 112 116)" fill="#b8905c"/>
+  <ellipse cx="208" cy="116" rx="18" ry="34" transform="rotate(22 208 116)" fill="#b8905c"/>
+  <!-- focinho -->
+  <ellipse cx="160" cy="172" rx="26" ry="20" fill="#f0dcbe"/>
+  <ellipse cx="160" cy="160" rx="10" ry="7" fill="#3a2a1a"/>
+  <!-- olhos -->
+  <circle cx="140" cy="140" r="7" fill="#2a2018"/>
+  <circle cx="180" cy="140" r="7" fill="#2a2018"/>
+  <!-- boca -->
+  <path d="M150 182 q10 10 20 0" stroke="#6b4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
