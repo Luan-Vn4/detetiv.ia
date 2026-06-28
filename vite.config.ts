@@ -4,5 +4,5 @@ import { defineConfig } from "vite";
 // static host (or opened through a simple file server) without extra config.
 export default defineConfig({
   base: "./",
-  server: { open: true }
+  server: { open: true },
 });
