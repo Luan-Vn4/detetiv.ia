@@ -30,12 +30,10 @@ export const CONFIG = {
 
   // --- Mundo (overworld) ---
   playerSpeed: 0.9, // px por frame na resolução base
-  interactRadius: 22 // distância p/ poder conversar com um par
+  interactRadius: 22, // distância p/ poder conversar com um par
 } as const;
 
 /** Quanto de alienação um erro custa, escalando com o nível. */
 export function alienationPenalty(level: number): number {
-  return (
-    CONFIG.alienationOnWrongBase + (level - 1) * CONFIG.alienationOnWrongPerLevel
-  );
+  return CONFIG.alienationOnWrongBase + (level - 1) * CONFIG.alienationOnWrongPerLevel;
 }

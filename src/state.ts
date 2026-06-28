@@ -27,7 +27,7 @@ export function createState(): GameState {
     levelChallenges: [],
     solvedPairs: new Set(),
     current: null,
-    lastCorrect: null
+    lastCorrect: null,
   };
 }
 

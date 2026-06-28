@@ -4,20 +4,21 @@
 // ============================================================================
 
 import "./styles.css";
-import { CONFIG, alienationPenalty } from "./config";
-import { createState, alienationRatio, levelCleared, type GameState } from "./state";
-import { loadLevel, loadManifest } from "./content";
 import { applyAlienation } from "./alienation";
-import { buildHUD, updateHUD } from "./ui/hud";
-import { createOverworld } from "./ui/overworld";
+import { sfx } from "./audio";
+import { alienationPenalty, CONFIG } from "./config";
+import { loadLevel, loadManifest } from "./content";
+import { alienationRatio, createState, type GameState, levelCleared } from "./state";
 import { createDialogue, type DialogueView } from "./ui/dialogue";
 import { createFeed } from "./ui/feed";
 import { createFeedback } from "./ui/feedback";
-import { titleScreen, levelUpScreen, gameOverScreen, winScreen } from "./ui/screens";
-import { sfx } from "./audio";
-import { el, clear } from "./util";
+import { buildHUD, updateHUD } from "./ui/hud";
+import { createOverworld } from "./ui/overworld";
+import { gameOverScreen, levelUpScreen, titleScreen, winScreen } from "./ui/screens";
+import { clear, el } from "./util";
 
-const app = document.getElementById("app")!;
+const app = document.getElementById("app");
+if (!app) throw new Error('Elemento "#app" não encontrado no DOM.');
 const state: GameState = createState();
 const overworld = createOverworld();
 
@@ -93,7 +94,11 @@ async function startGame(): Promise<void> {
   overworld.canvas.style.display = "none";
   hud.style.display = "none";
   prompt.style.display = "none";
-  layer.append(el("div", { class: "panel" }, [el("div", { class: "bigscreen" }, [el("p", {}, ["Carregando…"])])]));
+  layer.append(
+    el("div", { class: "panel" }, [
+      el("div", { class: "bigscreen" }, [el("p", {}, ["Carregando…"])]),
+    ]),
+  );
   const manifest = await loadManifest();
   maxLevels = Math.min(CONFIG.lastLevel, Math.max(...manifest.levels.map((l) => l.level)));
   await enterLevel(state.level);
@@ -121,7 +126,8 @@ function startInteraction(pair: number): void {
 
 /** O jogador classificou o post. Aplica pontos/alienação e mostra feedback. */
 function judge(saidAI: boolean): void {
-  const c = state.current!;
+  const c = state.current;
+  if (!c) throw new Error("judge() chamado sem challenge ativo.");
   const correct = saidAI === c.meta.isAI;
   state.lastCorrect = correct;
   if (correct) {
@@ -132,7 +138,10 @@ function judge(saidAI: boolean): void {
     sfx.correct();
   } else {
     // Aumento GRADUAL e escalado pela fase (não enche a barra de uma vez).
-    state.alienation = Math.min(CONFIG.alienationMax, state.alienation + alienationPenalty(state.level));
+    state.alienation = Math.min(
+      CONFIG.alienationMax,
+      state.alienation + alienationPenalty(state.level),
+    );
     sfx.wrong();
   }
   setScreen("feedback", createFeedback(c, correct, afterFeedback));

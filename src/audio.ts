@@ -35,7 +35,7 @@ export const sfx = {
     beep(180, 200, "sawtooth", 0.05);
   },
   blip: () => beep(440, 40, "square", 0.04),
-  interact: () => beep(520, 60)
+  interact: () => beep(520, 60),
 };
 
 /**

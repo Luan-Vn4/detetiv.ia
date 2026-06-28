@@ -2,9 +2,9 @@
 // Ícone + texto curto (Múltiplas Representações). Sempre no mesmo lugar
 // (carga extrínseca baixa: o jogador não precisa procurar a informação).
 
-import { el } from "../util";
 import type { GameState } from "../state";
 import { alienationRatio } from "../state";
+import { el } from "../util";
 
 export function buildHUD(): HTMLElement {
   return el("div", { class: "hud", id: "hud" }, [
@@ -13,8 +13,8 @@ export function buildHUD(): HTMLElement {
     el("span", { class: "chip", id: "hud-score" }, ["★ 0"]),
     el("div", { class: "alien-wrap" }, [
       el("span", { class: "chip" }, ["ALIENAÇÃO"]),
-      el("div", { class: "alien-bar" }, [el("div", { class: "alien-fill", id: "hud-alien" })])
-    ])
+      el("div", { class: "alien-bar" }, [el("div", { class: "alien-fill", id: "hud-alien" })]),
+    ]),
   ]);
 }
 

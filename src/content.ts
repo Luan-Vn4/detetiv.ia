@@ -4,7 +4,7 @@
 // recompilar o projeto — basta criar a pasta e atualizar o manifest.json.
 // ============================================================================
 
-import type { Challenge, ChallengeMeta, DialogueLine, AttentionPoint, Manifest } from "./types";
+import type { AttentionPoint, Challenge, ChallengeMeta, DialogueLine, Manifest } from "./types";
 
 const ROOT = "challenges";
 
@@ -20,7 +20,7 @@ async function loadChallenge(level: number, pair: number): Promise<Challenge> {
   const [conversation, attentionPoints, meta] = await Promise.all([
     getJSON<DialogueLine[]>(`${dir}/conversation.json`),
     getJSON<AttentionPoint[]>(`${dir}/attention-points.json`),
-    getJSON<ChallengeMeta>(`${dir}/meta.json`)
+    getJSON<ChallengeMeta>(`${dir}/meta.json`),
   ]);
   return {
     level,
@@ -28,7 +28,7 @@ async function loadChallenge(level: number, pair: number): Promise<Challenge> {
     imageUrl: `${dir}/${meta.image}`,
     conversation,
     attentionPoints,
-    meta
+    meta,
   };
 }
 

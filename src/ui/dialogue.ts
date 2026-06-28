@@ -4,8 +4,8 @@
 // CLT (Coerência): cena enxuta — só os dois personagens e o balão.
 // ============================================================================
 
-import { el } from "../util";
 import type { Challenge } from "../types";
+import { el } from "../util";
 
 export interface DialogueView {
   element: HTMLElement;
@@ -21,20 +21,35 @@ export function createDialogue(challenge: Challenge, onDone: () => void): Dialog
   const box = el("div", { class: "textbox" }, [
     speaker,
     body,
-    el("span", { class: "hint" }, ["ESPAÇO ▶"])
+    el("span", { class: "hint" }, ["ESPAÇO ▶"]),
   ]);
 
-  const left = el("div", { class: "hero-emoji", style: "position:absolute;left:18%;bottom:34%;" }, ["🧑‍🦱"]);
-  const right = el("div", { class: "hero-emoji", style: "position:absolute;right:18%;bottom:34%;transform:scaleX(-1)" }, ["🧔"]);
-
-  const panel = el("div", { class: "panel", style: "background:linear-gradient(180deg,#a8d8a0,#8cc888)" }, [
-    el("div", { style: "font-family:'Press Start 2P';font-size:14px;color:#38566a;position:absolute;top:14%" }, [
-      "Dois estranhos discutindo…"
-    ]),
-    left,
-    right,
-    box
+  const left = el("div", { class: "hero-emoji", style: "position:absolute;left:18%;bottom:34%;" }, [
+    "🧑‍🦱",
   ]);
+  const right = el(
+    "div",
+    { class: "hero-emoji", style: "position:absolute;right:18%;bottom:34%;transform:scaleX(-1)" },
+    ["🧔"],
+  );
+
+  const panel = el(
+    "div",
+    { class: "panel", style: "background:linear-gradient(180deg,#a8d8a0,#8cc888)" },
+    [
+      el(
+        "div",
+        {
+          style:
+            "font-family:'Press Start 2P';font-size:14px;color:#38566a;position:absolute;top:14%",
+        },
+        ["Dois estranhos discutindo…"],
+      ),
+      left,
+      right,
+      box,
+    ],
+  );
 
   function paint(): void {
     const line = lines[i];

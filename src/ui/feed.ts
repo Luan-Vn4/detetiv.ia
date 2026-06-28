@@ -5,8 +5,8 @@
 // com ícone + rótulo curto (Múltiplas Representações). Sem enfeites.
 // ============================================================================
 
-import { el } from "../util";
 import type { Challenge } from "../types";
+import { el } from "../util";
 
 export function createFeed(challenge: Challenge, onChoose: (saidAI: boolean) => void): HTMLElement {
   const m = challenge.meta;
@@ -15,19 +15,19 @@ export function createFeed(challenge: Challenge, onChoose: (saidAI: boolean) => 
   const card = el("div", { class: "feed-card" }, [
     el("div", { class: "feed-head" }, [
       el("div", { class: "avatar" }),
-      el("span", {}, [m.handle ?? "@perfil_qualquer"])
+      el("span", {}, [m.handle ?? "@perfil_qualquer"]),
     ]),
     el("div", { class: "feed-img-wrap" }, [img]),
-    el("div", { class: "feed-caption" }, [m.caption ?? ""])
+    el("div", { class: "feed-caption" }, [m.caption ?? ""]),
   ]);
 
   const trust = el("button", { class: "btn btn-trust" }, [
     el("span", { class: "ico" }, ["👍"]),
-    el("span", {}, ["Confiável (é real)"])
+    el("span", {}, ["Confiável (é real)"]),
   ]);
   const report = el("button", { class: "btn btn-report" }, [
     el("span", { class: "ico" }, ["🚩"]),
-    el("span", {}, ["Denunciar (é IA)"])
+    el("span", {}, ["Denunciar (é IA)"]),
   ]);
 
   trust.addEventListener("click", () => onChoose(false));
@@ -36,7 +36,7 @@ export function createFeed(challenge: Challenge, onChoose: (saidAI: boolean) => 
   const task = el("div", { class: "task" }, [
     el("h2", {}, ["Esta imagem é real ou foi gerada por IA?"]),
     trust,
-    report
+    report,
   ]);
 
   return el("div", { class: "panel" }, [el("div", { class: "feed-layout" }, [card, task])]);

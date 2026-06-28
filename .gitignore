@@ -1,2 +1,6 @@
 node_modules
 dist
+
+# tsc emit (this project is TS-only; we never commit compiled .js)
+src/**/*.js
+src/**/*.js.map

@@ -6,7 +6,7 @@ type Attrs = Record<string, string | number | boolean | undefined>;
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   attrs: Attrs = {},
-  children: (Node | string)[] = []
+  children: (Node | string)[] = [],
 ): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
