@@ -4,5 +4,7 @@
   "handle": "@cafe.da.esquina",
   "caption": "pausa do café ☕",
   "imageSize": [320, 320],
-  "verdict": "É real. A alça da xícara, o vapor e a sombra estão coerentes e nada se deforma. Resistir à pressa de gritar 'IA!' em tudo também faz parte de ter olho vivo."
+  "verdict": "É real. A alça da xícara, o vapor e a sombra estão coerentes e nada se deforma. Resistir à pressa de gritar 'IA!' em tudo também faz parte de ter olho vivo.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
 }

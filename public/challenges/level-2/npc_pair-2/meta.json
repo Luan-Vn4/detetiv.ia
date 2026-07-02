@@ -4,5 +4,7 @@
   "handle": "@futebol.news",
   "caption": "QUE GOLAÇO! 🔥⚽",
   "imageSize": [320, 320],
-  "verdict": "É IA. A luz vem da direita, mas a sombra cai para a esquerda — fisicamente impossível. Some isso à mão deformada e está claro. Cheque luz x sombra sempre."
+  "verdict": "É IA. A luz vem da direita, mas a sombra cai para a esquerda — fisicamente impossível. Some isso à mão deformada e está claro. Cheque luz x sombra sempre.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
 }

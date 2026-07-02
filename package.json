@@ -1,8 +1,8 @@
 {
-  "name": "olho-vivo",
+  "name": "detetiv.ia",
   "version": "0.1.0",
   "private": true,
-  "description": "Olho Vivo — jogo educativo: um super-herói contra fake news geradas por IA.",
+  "description": "Detetiv.ia — jogo educativo: um super-herói contra fake news geradas por IA.",
   "type": "module",
   "scripts": {
     "dev": "vite",

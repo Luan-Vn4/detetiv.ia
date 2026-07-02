@@ -5,6 +5,29 @@
 import { CONFIG } from "./config";
 import type { Challenge, Screen } from "./types";
 
+const STORAGE_KEY = "detetiv.ia.unlockedLevel";
+
+/** Lê o nível máximo desbloqueado do localStorage (padrão: 1). */
+function loadUnlockedLevel(): number {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return 1;
+    const n = Number.parseInt(raw, 10);
+    return Number.isFinite(n) && n >= 1 ? n : 1;
+  } catch {
+    return 1;
+  }
+}
+
+/** Persiste o nível máximo desbloqueado no localStorage. */
+function saveUnlockedLevel(level: number): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(level));
+  } catch {
+    // localStorage indisponível (modo privado, etc.) — ignora silenciosamente.
+  }
+}
+
 export interface GameState {
   screen: Screen;
   level: number;
@@ -14,7 +37,9 @@ export interface GameState {
   levelChallenges: Challenge[]; // desafios do nível atual
   solvedPairs: Set<number>; // pares já resolvidos no nível atual
   current: Challenge | null; // par em interação no momento
-  lastCorrect: boolean | null; // resultado do último julgamento (p/ feedback)
+  lastCorrect: boolean | null; // resultado IA/real do último julgamento
+  lastPrejudicialCorrect: boolean | null; // resultado prejudicial do último julgamento
+  unlockedLevel: number; // nível máximo desbloqueado (persistido)
 }
 
 export function createState(): GameState {
@@ -28,7 +53,23 @@ export function createState(): GameState {
     solvedPairs: new Set(),
     current: null,
     lastCorrect: null,
+    lastPrejudicialCorrect: null,
+    unlockedLevel: loadUnlockedLevel(),
   };
+}
+
+/** Desbloqueia o próximo nível (se aplicável) e persiste. */
+export function unlockNextLevel(state: GameState): void {
+  const next = state.level + 1;
+  if (next > state.unlockedLevel) {
+    state.unlockedLevel = next;
+    saveUnlockedLevel(next);
+  }
+}
+
+/** Reseta o progresso (volta tudo ao nível 1). */
+export function resetProgress(): void {
+  saveUnlockedLevel(1);
 }
 
 /** Nível de alienação normalizado 0..1 (usado pelos efeitos visuais). */

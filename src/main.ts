@@ -8,13 +8,27 @@ import { applyAlienation } from "./alienation";
 import { sfx } from "./audio";
 import { alienationPenalty, CONFIG } from "./config";
 import { loadLevel, loadManifest } from "./content";
-import { alienationRatio, createState, type GameState, levelCleared } from "./state";
+import {
+  alienationRatio,
+  createState,
+  type GameState,
+  levelCleared,
+  unlockNextLevel,
+} from "./state";
+import type { Judgment } from "./types";
 import { createDialogue, type DialogueView } from "./ui/dialogue";
 import { createFeed } from "./ui/feed";
 import { createFeedback } from "./ui/feedback";
 import { buildHUD, updateHUD } from "./ui/hud";
 import { createOverworld } from "./ui/overworld";
-import { gameOverScreen, levelUpScreen, titleScreen, winScreen } from "./ui/screens";
+import {
+  gameOverScreen,
+  levelSelectScreen,
+  levelUpScreen,
+  pauseMenuScreen,
+  titleScreen,
+  winScreen,
+} from "./ui/screens";
 import { clear, el } from "./util";
 
 const app = document.getElementById("app");
@@ -27,12 +41,14 @@ const stage = el("div", { class: "stage" });
 const layer = el("div", { style: "position:absolute;inset:0" }); // onde as telas entram
 const prompt = el("div", { class: "textbox", style: "display:none" }); // dica "investigar"
 const hud = buildHUD();
-stage.append(overworld.canvas, layer, hud, prompt);
+const pauseLayer = el("div", { class: "pause-layer", style: "display:none" }); // overlay ESC
+stage.append(overworld.canvas, layer, hud, prompt, pauseLayer);
 app.append(stage);
 
 let dialogue: DialogueView | null = null;
 let lastT = performance.now();
 let maxLevels: number = CONFIG.lastLevel;
+let paused = false; // ESC pausa o jogo durante a jogabilidade ativa
 
 // ---------------------------------------------------------------------------
 // Entrada do teclado
@@ -42,6 +58,11 @@ const MOVE = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyW", "KeyA",
 const ACTION = ["Space", "Enter", "KeyE"];
 
 window.addEventListener("keydown", (e) => {
+  if (e.code === "Escape" && !e.repeat) {
+    e.preventDefault();
+    togglePause();
+    return;
+  }
   if (MOVE.includes(e.code) || ACTION.includes(e.code)) e.preventDefault();
   if (MOVE.includes(e.code)) keys.add(e.code);
   if (ACTION.includes(e.code) && !e.repeat) onAction();
@@ -52,12 +73,17 @@ window.addEventListener("keyup", (e) => keys.delete(e.code));
 function onAction(): void {
   switch (state.screen) {
     case "title":
+      showLevelSelect();
+      break;
+    case "levelselect":
+      // Seleção é por clique; ESPAÇO não faz nada aqui.
+      break;
     case "gameover":
     case "win":
-      startGame();
+      showLevelSelect();
       break;
     case "levelup":
-      continueToNextLevel();
+      showLevelSelect();
       break;
     case "overworld": {
       const pair = overworld.nearestInteractable(state.solvedPairs);
@@ -72,24 +98,70 @@ function onAction(): void {
 }
 
 // ---------------------------------------------------------------------------
+// Pausa (ESC): overlay com Continuar / Reiniciar / Sair
+// ---------------------------------------------------------------------------
+const PAUSABLE = ["overworld", "dialogue", "feed", "feedback"];
+
+function togglePause(): void {
+  if (paused) {
+    closePause();
+  } else if (PAUSABLE.includes(state.screen)) {
+    openPause();
+  }
+}
+
+function openPause(): void {
+  paused = true;
+  clear(pauseLayer);
+  pauseLayer.append(
+    pauseMenuScreen(closePause, restartLevel, () => {
+      paused = false;
+      clear(pauseLayer);
+      pauseLayer.style.display = "none";
+      void showLevelSelect();
+    }),
+  );
+  pauseLayer.style.display = "flex";
+}
+
+function closePause(): void {
+  paused = false;
+  clear(pauseLayer);
+  pauseLayer.style.display = "none";
+}
+
+/** Reinicia a fase atual do zero (mesma fase, score/tempo/alienação resetados). */
+async function restartLevel(): Promise<void> {
+  paused = false;
+  clear(pauseLayer);
+  pauseLayer.style.display = "none";
+  await startLevel(state.level);
+}
+
+// ---------------------------------------------------------------------------
 // Transições de tela
 // ---------------------------------------------------------------------------
 function setScreen(screen: GameState["screen"], content?: HTMLElement): void {
   state.screen = screen;
   clear(layer);
   if (content) layer.append(content);
-  // overworld e HUD só aparecem durante o jogo ativo
-  const playing = screen === "overworld";
-  overworld.canvas.style.display = playing ? "block" : "none";
+  // overworld visível durante exploração E diálogo (caixa sobreposta ao cenário)
+  const showWorld = screen === "overworld" || screen === "dialogue";
+  overworld.canvas.style.display = showWorld ? "block" : "none";
   prompt.style.display = "none";
   const showHud = ["overworld", "dialogue", "feed", "feedback"].includes(screen);
   hud.style.display = showHud ? "flex" : "none";
 }
 
-async function startGame(): Promise<void> {
+/** Carrega o manifest e mostra a tela de seleção de fases. */
+async function showLevelSelect(): Promise<void> {
+  // Mantém unlockedLevel do estado anterior (persistido em localStorage).
+  const unlocked = state.unlockedLevel;
+  // Reseta o estado de jogo, mas preserva o progresso de desbloqueio.
   Object.assign(state, createState());
-  // tela de carregamento neutra (não liga a lógica do overworld)
-  state.screen = "title";
+  state.unlockedLevel = unlocked;
+
+  state.screen = "levelselect";
   clear(layer);
   overworld.canvas.style.display = "none";
   hud.style.display = "none";
@@ -101,13 +173,22 @@ async function startGame(): Promise<void> {
   );
   const manifest = await loadManifest();
   maxLevels = Math.min(CONFIG.lastLevel, Math.max(...manifest.levels.map((l) => l.level)));
-  await enterLevel(state.level);
+  setScreen(
+    "levelselect",
+    levelSelectScreen(state.unlockedLevel, maxLevels, startLevel, () =>
+      setScreen("title", titleScreen(showLevelSelect)),
+    ),
+  );
 }
 
-async function enterLevel(level: number): Promise<void> {
+/** Inicia uma fase a partir da seleção: reseta pontuação/tempo/alienação. */
+async function startLevel(level: number): Promise<void> {
   state.level = level;
-  state.levelChallenges = await loadLevel(level);
+  state.score = 0;
+  state.alienation = 0;
+  state.timeLeft = CONFIG.timerStart;
   state.solvedPairs = new Set();
+  state.levelChallenges = await loadLevel(level);
   overworld.setLevel(level, state.levelChallenges);
   setScreen("overworld");
 }
@@ -124,43 +205,59 @@ function startInteraction(pair: number): void {
   setScreen("dialogue", dialogue.element);
 }
 
-/** O jogador classificou o post. Aplica pontos/alienação e mostra feedback. */
-function judge(saidAI: boolean): void {
+/**
+ * O jogador classificou o post em duas dimensões (IA/real + prejudicial).
+ * Aplica pontos/alienação e mostra feedback com ambos os resultados.
+ */
+function judge(judgment: Judgment): void {
   const c = state.current;
   if (!c) throw new Error("judge() chamado sem challenge ativo.");
-  const correct = saidAI === c.meta.isAI;
-  state.lastCorrect = correct;
-  if (correct) {
+  const aiCorrect = judgment.saidAI === c.meta.isAI;
+  const prejudicialCorrect = judgment.reportedPrejudicial === c.meta.isPrejudicial;
+  state.lastCorrect = aiCorrect;
+  state.lastPrejudicialCorrect = prejudicialCorrect;
+
+  // Pontuação e bônus acumulam por dimensão acertada.
+  if (aiCorrect) {
     state.score += CONFIG.pointsPerCorrect;
     state.timeLeft += CONFIG.timeBonusPerCorrect;
     state.alienation = Math.max(0, state.alienation - CONFIG.alienationReducedOnCorrect);
-    state.solvedPairs.add(c.pair); // "limpa o feed": o par é resolvido
-    sfx.correct();
   } else {
-    // Aumento GRADUAL e escalado pela fase (não enche a barra de uma vez).
     state.alienation = Math.min(
       CONFIG.alienationMax,
       state.alienation + alienationPenalty(state.level),
     );
+  }
+  if (prejudicialCorrect) {
+    state.score += CONFIG.pointsPerPrejudicialCorrect;
+    state.timeLeft += CONFIG.timeBonusPerPrejudicialCorrect;
+    state.alienation = Math.max(0, state.alienation - CONFIG.alienationReducedOnPrejudicialCorrect);
+  } else {
+    state.alienation = Math.min(
+      CONFIG.alienationMax,
+      state.alienation + alienationPenalty(state.level),
+    );
+  }
+
+  // Par só é resolvido se ambas as dimensões estiverem corretas.
+  if (aiCorrect && prejudicialCorrect) {
+    state.solvedPairs.add(c.pair);
+    sfx.correct();
+  } else {
     sfx.wrong();
   }
-  setScreen("feedback", createFeedback(c, correct, afterFeedback));
+  setScreen("feedback", createFeedback(c, aiCorrect, prejudicialCorrect, afterFeedback));
 }
 
 function afterFeedback(): void {
   state.current = null;
   if (levelCleared(state)) {
-    if (state.level >= maxLevels) setScreen("win", winScreen(state.score, startGame));
-    else setScreen("levelup", levelUpScreen(state.level + 1, continueToNextLevel));
+    unlockNextLevel(state);
+    if (state.level >= maxLevels) setScreen("win", winScreen(state.score, showLevelSelect));
+    else setScreen("levelup", levelUpScreen(state.level + 1, showLevelSelect));
   } else {
     setScreen("overworld"); // par errado continua discutindo: dá pra tentar de novo
   }
-}
-
-function continueToNextLevel(): void {
-  if (state.screen !== "levelup") return;
-  // cronômetro continua (não reseta) — fica mais difícil, como pedido
-  void enterLevel(state.level + 1);
 }
 
 // ---------------------------------------------------------------------------
@@ -169,6 +266,12 @@ function continueToNextLevel(): void {
 function loop(now: number): void {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
+
+  // Pausa: congela timer, movimento e atualizações — só o overlay é visível.
+  if (paused) {
+    requestAnimationFrame(loop);
+    return;
+  }
 
   const active = ["overworld", "dialogue", "feed", "feedback"].includes(state.screen);
   // O tempo só corre na pressão da decisão (overworld + feed). Durante a
@@ -179,11 +282,11 @@ function loop(now: number): void {
     state.timeLeft -= dt;
     if (state.timeLeft <= 0) {
       state.timeLeft = 0;
-      setScreen("gameover", gameOverScreen("time", state.score, startGame));
+      setScreen("gameover", gameOverScreen("time", state.score, showLevelSelect));
     }
   }
   if (active && state.alienation >= CONFIG.alienationMax && state.screen !== "feedback") {
-    setScreen("gameover", gameOverScreen("alien", state.score, startGame));
+    setScreen("gameover", gameOverScreen("alien", state.score, showLevelSelect));
   }
 
   if (state.screen === "overworld") {
@@ -196,6 +299,9 @@ function loop(now: number): void {
     } else {
       prompt.style.display = "none";
     }
+  } else if (state.screen === "dialogue") {
+    // Mantém o cenário visível (sem movimento) durante o diálogo.
+    overworld.render(state.solvedPairs);
   }
 
   applyAlienation(alienationRatio(state));
@@ -206,5 +312,5 @@ function loop(now: number): void {
 // ---------------------------------------------------------------------------
 // Início
 // ---------------------------------------------------------------------------
-setScreen("title", titleScreen(startGame));
+setScreen("title", titleScreen(showLevelSelect));
 requestAnimationFrame(loop);

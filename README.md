@@ -1,4 +1,4 @@
-# Olho Vivo 🦸 — protótipo
+# Detetiv.ia 🦸
 
 Jogo educativo (web, TypeScript) onde o jogador é um super-herói contra fake
 news e desinformação feitas por **imagens geradas por IA**. Estética Pokémon/GBA,

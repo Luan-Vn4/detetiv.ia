@@ -4,5 +4,7 @@
   "handle": "@dog.do.dia",
   "caption": "meu melhor amigo 🐶",
   "imageSize": [320, 320],
-  "verdict": "É real. Duas orelhas, quatro patas, olhos simétricos e sombra coerente. Ter olho vivo é também saber reconhecer o que é verdadeiro, sem paranoia."
+  "verdict": "É real. Duas orelhas, quatro patas, olhos simétricos e sombra coerente. Ter olho vivo é também saber reconhecer o que é verdadeiro, sem paranoia.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
 }

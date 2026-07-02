@@ -4,5 +4,7 @@
   "handle": "@noticias.urgente",
   "caption": "URGENTE!! repassem 🚨",
   "imageSize": [320, 320],
-  "verdict": "É IA (fake news). Logo de veículo confiável não fica derretido, manchetes não têm letras embaralhadas e '30 de fevereiro' não existe. Antes de repassar, cheque a fonte oficial."
+  "verdict": "É IA (fake news). Logo de veículo confiável não fica derretido, manchetes não têm letras embaralhadas e '30 de fevereiro' não existe. Antes de repassar, cheque a fonte oficial.",
+  "isPrejudicial": true,
+  "prejudicialVerdict": "Postagem falsa com apelo urgente para compartilhamento desenfreado; configura desinformação prejudicial."
 }

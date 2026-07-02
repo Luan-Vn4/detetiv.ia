@@ -1,0 +1,23 @@
+# Licença dos assets gráficos (public/assets/)
+#
+# Regras (contrato C1 / FR-008):
+#   - Somente CC0 ou CC-BY.
+#   - PROIBIDOS: CC-BY-SA, CC-BY-NC e quaisquer assets proprietários
+#     (incluindo sprites do Minish Cap / The Legend of Zelda).
+#   - Todo PNG deve ter fundo transparente (não magenta-keyed).
+#
+# Formato de cada linha (separado por " | "):
+#   arquivo | autor | URL de origem | licença
+
+# arquivo | autor | URL de origem | licença
+tileset_ground.png | Shade | https://opengameart.org/content/16x16-puny-world-tileset | CC0
+props_nature.png | OpenGameArt (pixelish tree sprites) | https://opengameart.org/content/two-pixelish-tree-sprites | CC0
+
+# ---------------------------------------------------------------------------
+# Arte original desenhada proceduralmente (canvas primitives) — sem arquivos
+# PNG. NPCs modernos, herói detetive e props urbanos são compostos em código
+# no arquivo src/ui/overworld.ts. Licença CC0 (próprio projeto).
+# ---------------------------------------------------------------------------
+# NPCs modernos (hoodies, celulares, fones, mochilas, bonés) | Detetiv.ia (arte original) | https://github.com/malbuq-dev/detetiv.ia | CC0
+# Herói detetive (fedora cáqui, trench coat, lupa, cabelo ruivo) | Detetiv.ia (arte original) | https://github.com/malbuq-dev/detetiv.ia | CC0
+# Props urbanos (postes de luz, bancos, lixeiras, bicicletas, hidrantes, cabine telefônica) | Detetiv.ia (arte original) | https://github.com/malbuq-dev/detetiv.ia | CC0

@@ -1,7 +1,7 @@
 // ============================================================================
-// Fase de DIÁLOGO: o balão de introdução. Os dois estranhos discutem (texto do
-// conversation.json) antes de o herói abrir o feed. Avança com ESPAÇO/clique.
-// CLT (Coerência): cena enxuta — só os dois personagens e o balão.
+// Fase de DIÁLOGO: caixa de texto sobreposta ao overworld (sem tela cheia).
+// Os NPCs continuam visíveis no cenário; apenas a caixa de diálogo aparece
+// na parte inferior. Avança com ESPAÇO/clique.
 // ============================================================================
 
 import type { Challenge } from "../types";
@@ -24,40 +24,10 @@ export function createDialogue(challenge: Challenge, onDone: () => void): Dialog
     el("span", { class: "hint" }, ["ESPAÇO ▶"]),
   ]);
 
-  const left = el("div", { class: "hero-emoji", style: "position:absolute;left:18%;bottom:34%;" }, [
-    "🧑‍🦱",
-  ]);
-  const right = el(
-    "div",
-    { class: "hero-emoji", style: "position:absolute;right:18%;bottom:34%;transform:scaleX(-1)" },
-    ["🧔"],
-  );
-
-  const panel = el(
-    "div",
-    { class: "panel", style: "background:linear-gradient(180deg,#a8d8a0,#8cc888)" },
-    [
-      el(
-        "div",
-        {
-          style:
-            "font-family:'Press Start 2P';font-size:14px;color:#38566a;position:absolute;top:14%",
-        },
-        ["Dois estranhos discutindo…"],
-      ),
-      left,
-      right,
-      box,
-    ],
-  );
-
   function paint(): void {
     const line = lines[i];
     speaker.textContent = line.character === "1" ? "ESTRANHO 1" : "ESTRANHO 2";
     body.textContent = line.text;
-    // destaca quem está falando
-    left.style.opacity = line.character === "1" ? "1" : "0.45";
-    right.style.opacity = line.character === "2" ? "1" : "0.45";
   }
 
   function advance(): void {
@@ -66,8 +36,8 @@ export function createDialogue(challenge: Challenge, onDone: () => void): Dialog
     else paint();
   }
 
-  panel.addEventListener("click", advance);
+  box.addEventListener("click", advance);
   paint();
 
-  return { element: panel, advance };
+  return { element: box, advance };
 }

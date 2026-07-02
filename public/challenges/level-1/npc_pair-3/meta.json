@@ -4,5 +4,7 @@
   "handle": "@centro.hoje",
   "caption": "passando no centro 🏙️",
   "imageSize": [320, 320],
-  "verdict": "É IA. Texto é o ponto fraco clássico: letras viram garranchos sem sentido ('BNACO CETNRAL') e as janelas ficam tortas/derretidas. Sempre leia o que está escrito na imagem."
+  "verdict": "É IA. Texto é o ponto fraco clássico: letras viram garranchos sem sentido ('BNACO CETNRAL') e as janelas ficam tortas/derretidas. Sempre leia o que está escrito na imagem.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
 }

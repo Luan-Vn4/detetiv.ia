@@ -4,3 +4,17 @@ dist
 # tsc emit (this project is TS-only; we never commit compiled .js)
 src/**/*.js
 src/**/*.js.map
+
+.opencode
+.specify
+AGENTS.md
+.opencode.json
+
+# universal hygiene (secrets, logs, OS, editors)
+.env*
+*.log
+.DS_Store
+.vscode/
+.idea/
+# hunkwise
+.vscode/hunkwise/

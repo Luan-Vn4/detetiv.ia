@@ -1,21 +1,55 @@
 /* ===========================================================================
-   Estética: GBA / Pokémon, cores pastel, pixelado, tela horizontal.
-   CLT: layout limpo, alto contraste no texto, nada decorativo supérfluo.
+   Estética: The Legend of Zelda — The Minish Cap (GBA).
+   Tons quentes, verdes exuberantes, molduras azuis reais ornadas com dourado,
+   tipografia pixelada e atmosfera aconchegante de aventura top-down.
+   Tudo em CSS puro (sem arquivos de imagem).
    =========================================================================== */
 
 :root {
-  /* Paleta pastel (estilo cartucho GBA) */
-  --c-grass: #a8d8a0;
-  --c-grass-2: #8cc888;
-  --c-sand: #e8d8a8;
-  --c-ink: #2b2b3a; /* texto principal, bem legível */
-  --c-paper: #f7f3e3; /* fundo de balões/cartões */
-  --c-frame: #38566a; /* moldura azul-acinzentada */
-  --c-frame-2: #6d9bb3;
-  --c-accent: #e86a6a; /* herói / alerta IA */
-  --c-good: #4caf7d; /* acerto / confiável */
-  --c-bad: #d9534f; /* erro */
-  --c-bar: #c44;
+  /* --- Grama exuberante (campo / praça) --- */
+  --mc-grass-1: #8fc94e;
+  --mc-grass-2: #5f9e36;
+  --mc-grass-3: #3f7a2a;
+  --mc-grass-edge: #2c5818;
+
+  /* --- Terra / madeira (caminhos, troncos, bordas) --- */
+  --mc-earth-dark: #3f2614;
+  --mc-earth: #6b4423;
+  --mc-earth-light: #8b5a2b;
+  --mc-path: #c9a86a;
+  --mc-path-dark: #9e8350;
+
+  /* --- Azul real das molduras (caixas de texto, HUD) --- */
+  --mc-blue-deep: #142046;
+  --mc-blue-dark: #1f3168;
+  --mc-blue: #2f4ea0;
+  --mc-blue-light: #6f93d6;
+
+  /* --- Dourado / latão (ornamentos e beiradas) --- */
+  --mc-gold-dark: #7a5418;
+  --mc-gold: #c89734;
+  --mc-gold-light: #f2cf63;
+
+  /* --- Pergaminho / creme (fundos de texto) --- */
+  --mc-parch-edge: #b89752;
+  --mc-parch: #f0e0b0;
+  --mc-parch-light: #fff6d8;
+
+  /* --- Tinta (texto principal) --- */
+  --mc-ink: #2a1a0a;
+  --mc-ink-soft: #4a3520;
+
+  /* --- Vermelho de alerta / herói --- */
+  --mc-red: #c0392b;
+  --mc-red-dark: #7d1f17;
+
+  /* --- Verde de acerto / confiável --- */
+  --mc-good: #3e8e2e;
+  --mc-good-dark: #246017;
+
+  /* --- Roxo da alienação (identidade do jogo, mantida) --- */
+  --mc-alien-1: #8a4ab8;
+  --mc-alien-2: #c84a6a;
 
   /* 0..1 — quanto o jogador está alienado. Controla os efeitos. */
   --alienation: 0;
@@ -32,8 +66,9 @@
 html,
 body {
   height: 100%;
-  background: #1b1b24;
-  color: var(--c-ink);
+  /* Cenário escuro e quente (terra/sombra) em volta do palco. */
+  background: radial-gradient(circle at 50% 25%, #2a2014, #120c07 75%);
+  color: var(--mc-ink);
   overflow: hidden;
 }
 
@@ -76,18 +111,21 @@ img {
   }
 }
 
+/* ---- Palco: moldura azul/dourada ornamentada (estilo cartucho GBA) ---- */
 .stage {
   position: relative;
   width: min(100vw, 177.78vh); /* 16:9 max para folga; conteúdo é 3:2 centralizado */
   max-width: 1024px;
   aspect-ratio: 3 / 2;
   background: #000;
-  border: 6px solid var(--c-frame);
-  border-radius: 10px;
+  border: 4px solid var(--mc-blue-deep);
+  border-radius: 12px;
   overflow: hidden;
   box-shadow:
-    0 0 0 4px #20303c,
-    0 10px 40px rgba(0, 0, 0, 0.6);
+    0 0 0 4px var(--mc-gold-dark),
+    0 0 0 6px var(--mc-blue-deep),
+    inset 0 0 0 2px #000,
+    0 14px 44px rgba(0, 0, 0, 0.65);
   animation: glitch-shake 0.18s steps(2) infinite;
 }
 
@@ -116,79 +154,9 @@ img {
   height: 100%;
 }
 
-/* ---- Caixas de texto / balões estilo Pokémon ---- */
-.textbox {
-  position: absolute;
-  left: 3%;
-  right: 3%;
-  bottom: 4%;
-  background: var(--c-paper);
-  border: 4px solid var(--c-frame);
-  border-radius: 8px;
-  padding: 14px 16px;
-  font-size: clamp(16px, 3.2vh, 30px);
-  line-height: 1.15;
-  color: var(--c-ink);
-  box-shadow: inset 0 0 0 2px #fff;
-}
-.textbox .speaker {
-  font-family: "Press Start 2P", monospace;
-  font-size: 0.55em;
-  color: var(--c-frame);
-  display: block;
-  margin-bottom: 8px;
-}
-.textbox .hint {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.7em;
-  color: var(--c-frame-2);
-  text-align: right;
-}
-
-/* ---- HUD (topo): tempo, pontos, barra de alienação ---- */
-.hud {
-  position: absolute;
-  top: 2.5%;
-  left: 3%;
-  right: 3%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: "Press Start 2P", monospace;
-  font-size: clamp(8px, 1.6vh, 14px);
-  color: var(--c-paper);
-  text-shadow: 1px 1px 0 #000;
-  pointer-events: none;
-}
-.hud .chip {
-  background: rgba(43, 43, 58, 0.82);
-  border: 2px solid var(--c-frame-2);
-  border-radius: 6px;
-  padding: 5px 8px;
-}
-.hud .alien-wrap {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.hud .alien-bar {
-  flex: 1;
-  height: 14px;
-  background: rgba(43, 43, 58, 0.82);
-  border: 2px solid var(--c-frame-2);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.hud .alien-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #b65cc4, var(--c-bar));
-  transition: width 0.5s ease;
-}
-
-/* ---- Painel central genérico (feed, feedback, telas) ---- */
+/* ===========================================================================
+   Painel base: paisagem de grama com textura (diálogo, feed, feedback, telas).
+   =========================================================================== */
 .panel {
   position: absolute;
   inset: 0;
@@ -198,47 +166,232 @@ img {
   justify-content: center;
   gap: 14px;
   padding: 4% 5%;
-  background: linear-gradient(180deg, var(--c-grass), var(--c-grass-2));
+  background-color: var(--mc-grass-2);
+  background-image:
+/* tufos claros pontilhados (textura de grama) */
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 2px),
+    /* sombras miúdas (profundidade) */
+    radial-gradient(rgba(0, 0, 0, 0.09) 2px, transparent 3px),
+    /* gradiente vertical aconchegante */
+    linear-gradient(180deg, var(--mc-grass-1), var(--mc-grass-2) 60%, var(--mc-grass-3));
+  background-size:
+    22px 22px,
+    30px 30px,
+    100% 100%;
+  background-position:
+    0 0,
+    11px 11px,
+    0 0;
 }
 
-/* ---- Cartão de "rede social" (feed) ---- */
+/* ===========================================================================
+   Caixa de diálogo: moldura azul única + filete dourado interno fino +
+   interior de pergaminho (contrato C6 — right-sized). A moldura é mantida
+   porque é assinatura da série (FR-001 / AC-2); o que sai são os rebites
+   dourados e a pilha de 7 box-shadows.
+   =========================================================================== */
+.textbox {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  background: var(--mc-parch);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(122, 84, 24, 0.05) 0,
+    rgba(122, 84, 24, 0.05) 1px,
+    transparent 1px 3px
+  );
+  border: 4px solid var(--mc-blue-deep);
+  border-radius: 14px;
+  padding: 16px 20px 14px;
+  font-size: clamp(16px, 3.2vh, 30px);
+  line-height: 1.15;
+  color: var(--mc-ink);
+  /* Apenas: moldura azul (border) + filete dourado interno + sombra suave. */
+  box-shadow:
+    inset 0 0 0 2px var(--mc-gold),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.textbox .speaker {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55em;
+  color: var(--mc-blue-dark);
+  display: block;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 0 var(--mc-gold-light);
+}
+
+.textbox .hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7em;
+  color: var(--mc-gold-dark);
+  text-align: right;
+  font-family: "Press Start 2P", monospace;
+}
+
+/* ===========================================================================
+   HUD (topo): badges flutuantes DIRETAMENTE sobre a cena — sem placa de fundo
+   (contrato C5). Cada estatística real vira um disco circular leve com ícone
+   + dígitos à deriva; a alienação vira um medidor fino (roxo — identidade).
+   =========================================================================== */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  pointer-events: none;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(9px, 1.5vh, 13px);
+  color: var(--mc-parch-light);
+}
+
+.hud__corner {
+  position: absolute;
+  top: 3%;
+  display: flex;
+  align-items: center;
+}
+
+.hud__corner--left {
+  left: 3%;
+  gap: 14px;
+}
+
+.hud__corner--right {
+  right: 3%;
+  gap: 7px;
+}
+
+/* Badge flutuante: disco circular com o ícone + dígitos à deriva (sem placa). */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* contorno escuro 1px ao redor dos dígitos p/ legibilidade sobre a cena */
+  text-shadow:
+    1px 1px 0 #000,
+    -1px 1px 0 #000,
+    1px -1px 0 #000,
+    -1px -1px 0 #000;
+}
+
+/* Disco do ícone: leve bisel claro + contorno escuro 1px + sombra sutil
+   (as únicas marcações permitidas pela C5 — nada de placa). */
+.badge::before {
+  content: attr(data-icon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+  border: 1px solid var(--mc-ink);
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--mc-parch-light),
+    var(--mc-parch) 65%,
+    var(--mc-parch-edge)
+  );
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  line-height: 1;
+}
+
+/* Medidor fino de alienação (canto superior direito). */
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meter__label {
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 #000;
+  /* Alinha com o centro vertical do medidor (antes desalinhado). */
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+.meter__track {
+  width: clamp(90px, 16vh, 150px);
+  height: 8px;
+  background: rgba(20, 8, 30, 0.55);
+  border: 1px solid var(--mc-ink);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.meter__fill {
+  height: 100%;
+  width: 0%;
+  /* gradiente roxo mantido — identidade visual do jogo */
+  background: linear-gradient(90deg, var(--mc-alien-1), var(--mc-alien-2));
+  transition: width 0.5s ease;
+}
+
+/* ===========================================================================
+   Cartão de "rede social" (feed) — pergaminho emoldurado, cabeçalho azul.
+   =========================================================================== */
 .feed-card {
   width: min(46%, 360px);
-  background: var(--c-paper);
-  border: 4px solid var(--c-frame);
-  border-radius: 10px;
+  background: var(--mc-parch);
+  border: 4px solid var(--mc-blue-deep);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 6px 0 #20303c;
+  box-shadow:
+    0 0 0 2px var(--mc-gold-dark),
+    inset 0 0 0 2px var(--mc-parch-light),
+    0 6px 0 rgba(0, 0, 0, 0.3),
+    0 10px 18px rgba(0, 0, 0, 0.35);
 }
+
 .feed-head {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
   font-size: clamp(14px, 2.6vh, 22px);
-  border-bottom: 2px solid #ddd;
+  background: linear-gradient(180deg, var(--mc-blue), var(--mc-blue-deep));
+  color: var(--mc-parch-light);
+  border-bottom: 3px solid var(--mc-gold-dark);
+  text-shadow: 1px 1px 0 #000;
 }
+
 .feed-head .avatar {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--c-frame-2);
+  background: linear-gradient(180deg, var(--mc-gold-light), var(--mc-gold));
+  border: 2px solid var(--mc-gold-dark);
   flex: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4);
 }
+
 .feed-img-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   background: #fff;
 }
+
 .feed-img-wrap img {
   width: 100%;
   height: 100%;
   display: block;
 }
+
 .feed-caption {
   padding: 8px 10px;
   font-size: clamp(14px, 2.4vh, 20px);
+  border-top: 2px solid var(--mc-parch-edge);
 }
 
 /* A pergunta-tarefa fica à direita do post (palavra + imagem juntas) */
@@ -249,71 +402,124 @@ img {
   justify-content: center;
   width: 100%;
 }
+
 .task {
   width: min(34%, 280px);
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: var(--c-ink);
+  color: var(--mc-ink);
 }
+
 .task h2 {
   font-family: "Press Start 2P", monospace;
   font-size: clamp(11px, 2vh, 16px);
   line-height: 1.4;
-  background: var(--c-paper);
-  border: 3px solid var(--c-frame);
+  background: var(--mc-parch);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(122, 84, 24, 0.05) 0,
+    rgba(122, 84, 24, 0.05) 1px,
+    transparent 1px 3px
+  );
+  border: 3px solid var(--mc-blue-deep);
   border-radius: 8px;
   padding: 12px;
+  box-shadow:
+    inset 0 0 0 2px var(--mc-gold-dark),
+    0 3px 0 rgba(0, 0, 0, 0.25);
+  color: var(--mc-ink);
 }
 
-/* ---- Botões (ícone + rótulo curto = Múltiplas Representações) ---- */
+/* ===========================================================================
+   Botões (ícone + rótulo curto = Múltiplas Representações).
+   GBA-style: chanfrados, volume e resposta tátil no clique.
+   =========================================================================== */
 .btn {
   font-family: "Press Start 2P", monospace;
   font-size: clamp(10px, 1.9vh, 15px);
   color: #fff;
-  border: none;
-  border-radius: 8px;
+  border: 3px solid var(--mc-ink);
+  border-radius: 10px;
   padding: 14px 12px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 10px;
   text-align: left;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
-  transition: transform 0.05s;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.06s ease,
+    filter 0.1s ease,
+    box-shadow 0.06s ease;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    0 5px 0 rgba(0, 0, 0, 0.4),
+    0 7px 10px rgba(0, 0, 0, 0.3);
 }
+
+.btn:hover {
+  filter: brightness(1.08) saturate(1.1);
+  transform: translateY(-1px);
+}
+
 .btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(0, 0, 0, 0.4);
 }
+
+/* Anel dourado de foco pelo teclado (acessibilidade / navegação por tab). */
+.btn:focus-visible {
+  outline: 3px solid var(--mc-gold-light);
+  outline-offset: 2px;
+}
+
 .btn .ico {
   font-size: 1.4em;
   flex: none;
-}
-.btn-trust {
-  background: var(--c-good);
-}
-.btn-report {
-  background: var(--c-accent);
-}
-.btn-next {
-  background: var(--c-frame);
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.35));
 }
 
-/* ---- Feedback: marcadores colados nas regiões suspeitas ---- */
+.btn-trust {
+  background: linear-gradient(180deg, #5fb84a, var(--mc-good));
+  border-color: var(--mc-good-dark);
+}
+
+.btn-report {
+  background: linear-gradient(180deg, #e0584a, var(--mc-red));
+  border-color: var(--mc-red-dark);
+}
+
+.btn-next {
+  background: linear-gradient(180deg, var(--mc-blue-light), var(--mc-blue));
+  border-color: var(--mc-blue-deep);
+}
+
+/* ===========================================================================
+   Feedback: marcadores colados nas regiões suspeitas.
+   =========================================================================== */
 .marker {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+
 .marker .ring {
-  width: 26px;
-  height: 26px;
-  border: 3px solid var(--c-accent);
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--mc-red);
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow:
+    0 0 0 2px var(--mc-parch-light),
+    0 0 0 4px var(--mc-red-dark),
+    0 0 8px rgba(0, 0, 0, 0.4);
   animation: pulse 1s ease-in-out infinite;
 }
+
 @keyframes pulse {
   0%,
   100% {
@@ -323,18 +529,22 @@ img {
     transform: scale(1.18);
   }
 }
+
 .marker .label {
   position: absolute;
   left: 50%;
   top: 110%;
   transform: translateX(-50%);
   white-space: nowrap;
-  background: var(--c-ink);
-  color: #fff;
+  background: var(--mc-blue-deep);
+  color: var(--mc-parch-light);
   font-size: clamp(11px, 1.8vh, 16px);
-  padding: 3px 7px;
+  padding: 3px 8px;
+  border: 2px solid var(--mc-gold-dark);
   border-radius: 5px;
+  text-shadow: 1px 1px 0 #000;
 }
+
 .marker .label::before {
   content: "";
   position: absolute;
@@ -342,65 +552,548 @@ img {
   top: -6px;
   transform: translateX(-50%);
   border: 5px solid transparent;
-  border-bottom-color: var(--c-ink);
+  border-bottom-color: var(--mc-blue-deep);
 }
 
-/* ---- Banners de veredito ---- */
+/* ===========================================================================
+   Banners de veredito e caixa de explicação.
+   =========================================================================== */
 .verdict {
   font-family: "Press Start 2P", monospace;
   font-size: clamp(12px, 2.4vh, 20px);
-  padding: 10px 16px;
+  padding: 10px 18px;
+  border: 3px solid var(--mc-ink);
   border-radius: 8px;
   color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    0 4px 0 rgba(0, 0, 0, 0.35);
 }
+
 .verdict.ok {
-  background: var(--c-good);
+  background: linear-gradient(180deg, #5fb84a, var(--mc-good));
+  border-color: var(--mc-good-dark);
 }
+
 .verdict.no {
-  background: var(--c-bad);
+  background: linear-gradient(180deg, #e0584a, var(--mc-red));
+  border-color: var(--mc-red-dark);
 }
 
 .explain {
   max-width: 620px;
-  background: var(--c-paper);
-  border: 3px solid var(--c-frame);
-  border-radius: 8px;
+  background: var(--mc-parch);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(122, 84, 24, 0.05) 0,
+    rgba(122, 84, 24, 0.05) 1px,
+    transparent 1px 3px
+  );
+  border: 4px solid var(--mc-blue-deep);
+  border-radius: 10px;
   padding: 12px 16px;
   font-size: clamp(15px, 2.6vh, 22px);
   line-height: 1.25;
+  color: var(--mc-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--mc-gold-dark),
+    inset 0 0 0 3px var(--mc-parch-light),
+    0 4px 0 rgba(0, 0, 0, 0.3);
 }
 
-/* ---- Telas (título / level up / fim) ---- */
+/* ===========================================================================
+   Telas (título / level up / fim): cartão-título atmosférico.
+   =========================================================================== */
 .bigscreen {
   text-align: center;
-  color: var(--c-paper);
+  color: var(--mc-ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
+  position: relative;
+  z-index: 1;
+  /* Cartão-título emoldurado: pergaminho + moldura azul + filete dourado
+     (consistente com a caixa de diálogo — assinatura da série, AC-1). */
+  max-width: min(680px, 92%);
+  padding: clamp(22px, 4.5vh, 42px) clamp(26px, 6vh, 60px);
+  background: var(--mc-parch);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(122, 84, 24, 0.05) 0,
+    rgba(122, 84, 24, 0.05) 1px,
+    transparent 1px 3px
+  );
+  border: 4px solid var(--mc-blue-deep);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 2px var(--mc-gold),
+    inset 0 0 0 3px var(--mc-parch-light),
+    0 8px 0 rgba(0, 0, 0, 0.3),
+    0 14px 28px rgba(0, 0, 0, 0.45);
 }
+
 .bigscreen h1 {
   font-family: "Press Start 2P", monospace;
   font-size: clamp(20px, 5vh, 44px);
-  color: #fff;
-  text-shadow: 3px 3px 0 var(--c-frame);
+  color: var(--mc-gold-light);
+  text-shadow:
+    2px 2px 0 var(--mc-gold-dark),
+    4px 4px 0 var(--mc-blue-deep),
+    -1px -1px 0 #000,
+    6px 8px 10px rgba(0, 0, 0, 0.45);
   letter-spacing: 2px;
 }
+
 .bigscreen p {
   font-size: clamp(16px, 3vh, 26px);
   max-width: 640px;
+  color: var(--mc-ink-soft);
+  text-shadow: none;
 }
+
+/* Botão-piscante "ESPAÇO PARA ...": chapa azul com filete dourado. */
 .bigscreen .start {
   font-family: "Press Start 2P", monospace;
   font-size: clamp(11px, 2vh, 16px);
+  background: linear-gradient(180deg, var(--mc-blue), var(--mc-blue-deep));
+  border: 2px solid var(--mc-gold-dark);
+  border-radius: 8px;
+  padding: 9px 16px;
+  color: var(--mc-gold-light);
+  text-shadow: 1px 1px 0 #000;
+  box-shadow:
+    inset 0 0 0 1px var(--mc-blue-light),
+    0 3px 0 rgba(0, 0, 0, 0.45);
   animation: blink 1s steps(2) infinite;
 }
+
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
+/* Emblema do herói nas telas: flutua suavemente (propriedade translate,
+   independente de transform — não atrapalha o espelhamento dos emojis). */
 .hero-emoji {
   font-size: clamp(48px, 12vh, 110px);
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+.bigscreen .hero-emoji {
+  filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.45));
+  animation: float 2.6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* ===========================================================================
+   Feed: celular pixel-art com rede social simulada (tema escuro).
+   =========================================================================== */
+.phone-frame {
+  position: relative;
+  width: min(420px, 92%);
+  height: 90%;
+  background: #0a0a0a;
+  border: 4px solid #1a1a1a;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 2px #2a2a2a,
+    inset 0 0 0 1px #333,
+    0 8px 24px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.phone-notch {
+  width: 40%;
+  height: 6px;
+  background: #000;
+  border-radius: 0 0 8px 8px;
+  margin: 0 auto;
+  flex: none;
+}
+
+.phone-screen {
+  flex: 1;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.phone-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  color: #aaa;
+  background: #111;
+  border-bottom: 1px solid #222;
+  flex: none;
+}
+
+.phone-home-indicator {
+  width: 30%;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  margin: 4px auto;
+  flex: none;
+}
+
+/* ---- Cartão do post ---- */
+.post-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  flex: none;
+}
+
+.post-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  flex: none;
+}
+
+.post-userinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.post-name {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e8e8e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-handle {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-caption {
+  padding: 4px 10px 6px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.35;
+  flex: none;
+}
+
+.post-image-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 160px;
+  min-height: 140px;
+  background: #000;
+  overflow: hidden;
+}
+
+.post-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.post-engagement {
+  display: flex;
+  gap: 16px;
+  padding: 6px 10px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  color: #bbb;
+  flex: none;
+  border-bottom: 1px solid #222;
+}
+
+/* ---- Área de ações (passo 1 / passo 2) ---- */
+.post-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #111;
+  flex: none;
+}
+
+.post-question {
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  color: var(--mc-gold-light);
+  text-align: center;
+  padding: 2px 0;
+  text-shadow: 1px 1px 0 #000;
+  width: 100%;
+}
+
+/* ---- Botões do feed (estilo celular) ---- */
+.post-actions .btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  padding: 6px 4px;
+  min-width: 0;
+  min-height: 52px;
+}
+
+.btn-real {
+  background: linear-gradient(180deg, #4a6a9a, #2f4ea0);
+  border-color: #1a2a5a;
+}
+
+.btn-ai {
+  background: linear-gradient(180deg, #d8a838, #c89734);
+  border-color: #7a5418;
+  color: #1a1a0a;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-report-yes {
+  background: linear-gradient(180deg, #e0584a, #c0392b);
+  border-color: #7d1f17;
+}
+
+.btn-report-no {
+  background: linear-gradient(180deg, #4a4a5a, #2a2a3a);
+  border-color: #1a1a2a;
+}
+
+/* Sub-rótulos e rótulos principais nos botões do feed */
+.btn-label {
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.btn-sub {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 9px;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+/* ---- Veredito duplo no feedback ---- */
+.verdict-dual {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.verdict-small {
+  font-size: clamp(9px, 1.6vh, 13px);
+  padding: 6px 10px;
+}
+
+.verdict.partial {
+  background: linear-gradient(180deg, #d8a838, #c89734);
+  border-color: #7a5418;
+  color: #1a1a0a;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ===========================================================================
+   Seleção de fases: grade de botões com níveis desbloqueados/bloqueados.
+   =========================================================================== */
+.level-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  padding: 16px 0;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  border: 3px solid var(--mc-blue-deep);
+  background: linear-gradient(180deg, var(--mc-gold-light), var(--mc-gold-dark));
+  color: var(--mc-ink);
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+  box-shadow:
+    0 4px 0 var(--mc-blue-dark),
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.level-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 var(--mc-blue-dark),
+    0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.level-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 var(--mc-blue-dark),
+    0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.level-btn.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: linear-gradient(180deg, #6a6a6a, #4a4a4a);
+  border-color: #2a2a2a;
+  box-shadow:
+    0 4px 0 #2a2a2a,
+    0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.level-btn.locked:hover {
+  transform: none;
+}
+
+.level-num {
+  font-family: "Press Start 2P", monospace;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.level-status {
+  font-size: 14px;
+}
+
+/* ===========================================================================
+   Menu de pausa (ESC): overlay semi-transparente com 3 botões.
+   =========================================================================== */
+.pause-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 40px;
+  background: linear-gradient(180deg, #2a2a3a, #1a1a2a);
+  border: 4px solid var(--mc-gold-dark);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.pause-menu h2 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 20px;
+  color: var(--mc-gold-light);
+  margin: 0 0 8px 0;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pause-btn {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+  width: 240px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 3px solid var(--mc-blue-deep);
+  background: linear-gradient(180deg, var(--mc-gold-light), var(--mc-gold-dark));
+  color: var(--mc-ink);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+  box-shadow: 0 4px 0 var(--mc-blue-dark);
+}
+
+.pause-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--mc-blue-dark);
+}
+
+.pause-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--mc-blue-dark);
+}
+
+.pause-btn-exit {
+  background: linear-gradient(180deg, #c05050, #a03030);
+  border-color: #601818;
+  color: #fff;
+  box-shadow: 0 4px 0 #601818;
+}
+
+.pause-btn-exit:hover {
+  box-shadow: 0 6px 0 #601818;
+}
+
+.pause-btn-exit:active {
+  box-shadow: 0 2px 0 #601818;
 }

@@ -22,6 +22,14 @@ export const CONFIG = {
   alienationOnWrongPerLevel: 4,
   alienationReducedOnCorrect: 7, // "limpar o feed" reduz a alienação
 
+  // --- Dimensão "prejudicial" (segunda etapa do julgamento) ---
+  // Pontos por acertar a dimensão prejudicial (além dos pontos de IA/real).
+  pointsPerPrejudicialCorrect: 50,
+  // Redução extra de alienação ao acertar a dimensão prejudicial.
+  alienationReducedOnPrejudicialCorrect: 4,
+  // Bônus de tempo ao acertar a dimensão prejudicial.
+  timeBonusPerPrejudicialCorrect: 5,
+
   // --- Progressão de níveis ---
   firstLevel: 1,
   lastLevel: 6,

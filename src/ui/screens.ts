@@ -1,5 +1,6 @@
-// Telas de moldura: título, passagem de fase, fim de jogo e vitória.
-// Texto curto e direto (Coerência): nada que não ajude a entender o estado.
+// Telas de moldura: título, seleção de fase, menu de pausa, passagem de fase,
+// fim de jogo e vitória. Texto curto e direto (Coerência).
+// ============================================================================
 
 import { el } from "../util";
 
@@ -7,7 +8,7 @@ export function titleScreen(onStart: () => void): HTMLElement {
   const panel = el("div", { class: "panel" }, [
     el("div", { class: "bigscreen" }, [
       el("div", { class: "hero-emoji" }, ["🦸"]),
-      el("h1", {}, ["OLHO VIVO"]),
+      el("h1", {}, ["Detetiv.ia"]),
       el("p", {}, [
         "Você é o herói contra as fake news feitas por IA. Ande pela cidade, " +
           "investigue as discussões e desmascare as imagens falsas antes que a " +
@@ -23,6 +24,66 @@ export function titleScreen(onStart: () => void): HTMLElement {
   return panel;
 }
 
+/**
+ * Tela de seleção de fase: grade com os níveis disponíveis.
+ * Níveis desbloqueados são clicáveis; bloqueados aparecem com opacidade reduzida.
+ */
+export function levelSelectScreen(
+  unlockedLevel: number,
+  maxLevels: number,
+  onSelect: (level: number) => void,
+  onBack: () => void,
+): HTMLElement {
+  const buttons: HTMLElement[] = [];
+  for (let lvl = 1; lvl <= maxLevels; lvl++) {
+    const locked = lvl > unlockedLevel;
+    const btn = el("button", { class: `level-btn${locked ? " locked" : ""}` }, [
+      el("span", { class: "level-num" }, [String(lvl)]),
+      el("span", { class: "level-status" }, [locked ? "🔒" : "▶"]),
+    ]);
+    if (!locked) {
+      btn.addEventListener("click", () => onSelect(lvl));
+    }
+    buttons.push(btn);
+  }
+
+  const panel = el("div", { class: "panel" }, [
+    el("div", { class: "bigscreen" }, [
+      el("h1", {}, ["SELECIONE A FASE"]),
+      el("div", { class: "level-grid" }, buttons),
+      el("div", { class: "start", style: "margin-top:16px" }, ["◀ VOLTAR AO TÍTULO"]),
+    ]),
+  ]);
+  // Botão "voltar" — clica no rodapé para retornar.
+  const backBtn = panel.querySelector(".start");
+  backBtn?.addEventListener("click", onBack);
+  return panel;
+}
+
+/**
+ * Menu de pausa (ESC): overlay com três opções — continuar, reiniciar a fase
+ * atual ou voltar à seleção de fases.
+ */
+export function pauseMenuScreen(
+  onResume: () => void,
+  onRestart: () => void,
+  onExit: () => void,
+): HTMLElement {
+  const overlay = el("div", { class: "pause-overlay" }, [
+    el("div", { class: "pause-menu" }, [
+      el("h2", {}, ["PAUSADO"]),
+      el("button", { class: "pause-btn" }, ["▶ CONTINUAR"]),
+      el("button", { class: "pause-btn" }, ["↻ REINICIAR"]),
+      el("button", { class: "pause-btn pause-btn-exit" }, ["✕ SAIR"]),
+    ]),
+  ]);
+  const buttons = overlay.querySelectorAll(".pause-btn");
+  buttons[0]?.addEventListener("click", onResume);
+  buttons[1]?.addEventListener("click", onRestart);
+  buttons[2]?.addEventListener("click", onExit);
+  return overlay;
+}
+
 export function levelUpScreen(level: number, onContinue: () => void): HTMLElement {
   const panel = el("div", { class: "panel" }, [
     el("div", { class: "bigscreen" }, [
@@ -32,7 +93,7 @@ export function levelUpScreen(level: number, onContinue: () => void): HTMLElemen
           `a partir daqui: mais gente confusa e a alienação espalha mais rápido.`,
       ]),
       el("p", { style: "font-family:'Press Start 2P';font-size:0.7em" }, [
-        `SEGUINDO PARA A FASE ${level}`,
+        `FASE ${level - 1} CONCLUÍDA`,
       ]),
       el("div", { class: "start" }, ["▶ ESPAÇO PARA CONTINUAR"]),
     ]),
@@ -52,10 +113,10 @@ export function gameOverScreen(
       : "O tempo acabou. As fake news se espalharam rápido demais.";
   const panel = el("div", { class: "panel" }, [
     el("div", { class: "bigscreen" }, [
-      el("h1", { style: "color:#ffcaca" }, ["FIM DE JOGO"]),
+      el("h1", { style: "color:var(--mc-red)" }, ["FIM DE JOGO"]),
       el("p", {}, [msg]),
       el("p", { style: "font-family:'Press Start 2P';font-size:0.7em" }, [`PONTOS: ${score}`]),
-      el("div", { class: "start" }, ["▶ ESPAÇO PARA TENTAR DE NOVO"]),
+      el("div", { class: "start" }, ["▶ ESPAÇO PARA VOLTAR"]),
     ]),
   ]);
   panel.addEventListener("click", onRetry);
@@ -72,7 +133,7 @@ export function winScreen(score: number, onRetry: () => void): HTMLElement {
           "aprendeu a duvidar e a checar antes de compartilhar.",
       ]),
       el("p", { style: "font-family:'Press Start 2P';font-size:0.7em" }, [`PONTOS: ${score}`]),
-      el("div", { class: "start" }, ["▶ ESPAÇO PARA JOGAR DE NOVO"]),
+      el("div", { class: "start" }, ["▶ ESPAÇO PARA VOLTAR"]),
     ]),
   ]);
   panel.addEventListener("click", onRetry);
