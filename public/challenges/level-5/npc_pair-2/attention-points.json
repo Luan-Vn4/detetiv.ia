@@ -1,37 +1,16 @@
 [
   {
     "coordinate": [
-      470,
-      260
-    ],
-    "message": "A pele tem textura de porcelana, sem poros naturais."
-  },
-  {
-    "coordinate": [
-      430,
-      275
-    ],
-    "message": "Os olhos têm estilo anime, pouco realistas."
-  },
-  {
-    "coordinate": [
-      460,
-      1050
+      493,
+      1670
     ],
     "message": "As mãos são simplificadas, sem dedos definidos."
   },
   {
     "coordinate": [
-      180,
-      120
+      272,
+      310
     ],
-    "message": "As linhas do pagode ao fundo são perfeitas demais."
-  },
-  {
-    "coordinate": [
-      300,
-      620
-    ],
-    "message": "O padrão do quimono é repetitivo e artificial."
+    "message": "A dinâmica das estruturas atrás da moça não faz sentido algum geometricamente."
   }
 ]

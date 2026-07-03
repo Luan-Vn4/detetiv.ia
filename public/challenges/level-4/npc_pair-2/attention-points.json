@@ -1,22 +1,15 @@
 [
   {
     "coordinate": [
-      391,
-      164
+      214,
+      134
     ],
     "message": "Há um dedo extra ou nub na mão."
   },
   {
     "coordinate": [
-      221,
-      216
-    ],
-    "message": "Os dedos médios estão fundidos, sem separação."
-  },
-  {
-    "coordinate": [
-      338,
-      84
+      317,
+      162
     ],
     "message": "A ponta do dedo é achatada e pouco natural."
   },
@@ -29,8 +22,8 @@
   },
   {
     "coordinate": [
-      304,
-      587
+      394,
+      541
     ],
     "message": "A sombra é uniforme e borrada, sem variação natural."
   }

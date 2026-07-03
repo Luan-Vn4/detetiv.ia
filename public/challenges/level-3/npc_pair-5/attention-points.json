@@ -1,31 +1,17 @@
 [
   {
     "coordinate": [
-      36,
-      922
+      32,
+      934
     ],
     "message": "Há marca d'água do Bing/DALL-E no canto inferior."
   },
   {
     "coordinate": [
-      528,
-      433
+      678,
+      442
     ],
     "message": "A trama do cesto é achatada e sem volume."
-  },
-  {
-    "coordinate": [
-      407,
-      623
-    ],
-    "message": "As uvas estão fundidas, sem cachos individuais."
-  },
-  {
-    "coordinate": [
-      834,
-      612
-    ],
-    "message": "As nervuras da abóbora têm geometria impossível."
   },
   {
     "coordinate": [
@@ -33,12 +19,5 @@
       704
     ],
     "message": "A fruta tem textura de cera, pouco natural."
-  },
-  {
-    "coordinate": [
-      501,
-      858
-    ],
-    "message": "Objetos parecem flutuar sem apoio."
   }
 ]

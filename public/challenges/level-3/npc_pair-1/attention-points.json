@@ -1,20 +1,6 @@
 [
   {
     "coordinate": [
-      183,
-      292
-    ],
-    "message": "As orelhas são assimétricas — formatos diferentes."
-  },
-  {
-    "coordinate": [
-      371,
-      347
-    ],
-    "message": "As íris dos olhos têm cores diferentes."
-  },
-  {
-    "coordinate": [
       491,
       169
     ],
@@ -29,9 +15,9 @@
   },
   {
     "coordinate": [
-      155,
-      845
+      106,
+      864
     ],
-    "message": "A armadura do ombro se dissolve no fundo."
+    "message": "A armadura do ombro se dissolve no fundo de maneira repentina."
   }
 ]

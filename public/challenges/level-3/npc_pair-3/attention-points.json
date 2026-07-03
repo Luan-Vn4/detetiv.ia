@@ -8,30 +8,16 @@
   },
   {
     "coordinate": [
-      346,
-      842
+      312,
+      862
     ],
     "message": "A pata do gato é simplificada, sem dedos definidos."
   },
   {
     "coordinate": [
-      411,
-      912
+      358,
+      421
     ],
-    "message": "O mostrador do relógio está completamente em branco."
-  },
-  {
-    "coordinate": [
-      223,
-      136
-    ],
-    "message": "A folhagem ao fundo é borrada e artificial."
-  },
-  {
-    "coordinate": [
-      201,
-      931
-    ],
-    "message": "A mão está escondida ou mal formada."
+    "message": "A imagem tem um tom amarelado de forma geral, efeito causado pela alta concentração de imagens geradas no estilo do estudio Ghibli em 2025, alimentando os modelos generativos com muitas pixeis amarelado, estilo característico dos artistas em questão."
   }
 ]

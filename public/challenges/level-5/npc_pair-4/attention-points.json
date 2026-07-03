@@ -1,44 +1,23 @@
 [
   {
     "coordinate": [
-      410,
-      200
+      405,
+      234
     ],
     "message": "As lentes dos óculos estão distorcidas, sem olho visível atrás."
   },
   {
     "coordinate": [
-      607,
-      720
+      606,
+      757
     ],
-    "message": "O lenço de bolso tem padrão artificial, ignorando as dobras."
+    "message": "O lenço de bolso tem padrão artificial, ignorando as dobras e as sombras."
   },
   {
     "coordinate": [
-      500,
-      1160
-    ],
-    "message": "As mãos são deformadas, com dedos fundidos."
-  },
-  {
-    "coordinate": [
-      425,
-      440
+      400,
+      568
     ],
     "message": "O nó da gravata está desalinhado com o colarinho."
-  },
-  {
-    "coordinate": [
-      475,
-      590
-    ],
-    "message": "Há uma mancha escura no paletó, pouco natural."
-  },
-  {
-    "coordinate": [
-      300,
-      245
-    ],
-    "message": "As orelhas são borradas, sem detalhe anatômico."
   }
 ]

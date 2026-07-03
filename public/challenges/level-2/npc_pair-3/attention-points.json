@@ -1,8 +1,8 @@
 [
   {
     "coordinate": [
-      738,
-      412
+      726,
+      434
     ],
     "message": "O dispositivo eletrônico está derretido e malformado."
   },
@@ -15,17 +15,10 @@
   },
   {
     "coordinate": [
-      683,
-      721
+      608,
+      422
     ],
     "message": "O cabo não tem plugue na extremidade."
-  },
-  {
-    "coordinate": [
-      358,
-      443
-    ],
-    "message": "A pata do urso atravessa o dispositivo de forma impossível."
   },
   {
     "coordinate": [

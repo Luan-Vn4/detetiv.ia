@@ -1,36 +1,29 @@
 [
   {
     "coordinate": [
-      260,
-      330
+      274,
+      263
     ],
     "message": "A pata do urso derrete no corpo do violão, sem separação clara."
   },
   {
     "coordinate": [
-      430,
-      330
-    ],
-    "message": "A pata direita não tem dedos individuais visíveis."
-  },
-  {
-    "coordinate": [
-      465,
-      130
+      426,
+      200
     ],
     "message": "O texto na cabeça do violão é ilegível — letras sem sentido."
   },
   {
     "coordinate": [
-      270,
-      340
+      189,
+      272
     ],
     "message": "O buraco de som do violão está deformado e irregular."
   },
   {
     "coordinate": [
-      180,
-      320
+      217,
+      99
     ],
     "message": "O pelo do urso tem textura plástica e artificial."
   }
