@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.jpg",
+  "handle": "@retrato_artistico",
+  "caption": "Retrato com gatinho 🐱 #retrato #arte",
+  "imageSize": [
+    960,
+    960
+  ],
+  "verdict": "É IA. Há marca d'água de IA visível, a pata do gato é simplificada, o mostrador do relógio está em branco, a folhagem é borrada e a mão está escondida. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

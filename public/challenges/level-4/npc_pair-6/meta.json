@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@jantar_elegante",
+  "caption": "Jantar elegante 🍽️ #restaurante #jantar",
+  "imageSize": [
+    960,
+    640
+  ],
+  "verdict": "É uma foto real. O interior do restaurante tem iluminação consistente, os móveis têm texturas naturais e a perspectiva arquitetônica é correta. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

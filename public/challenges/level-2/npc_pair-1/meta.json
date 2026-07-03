@@ -1,10 +1,13 @@
 {
-  "isAI": false,
-  "image": "image.svg",
-  "handle": "@cafe.da.esquina",
-  "caption": "pausa do café ☕",
-  "imageSize": [320, 320],
-  "verdict": "É real. A alça da xícara, o vapor e a sombra estão coerentes e nada se deforma. Resistir à pressa de gritar 'IA!' em tudo também faz parte de ter olho vivo.",
+  "isAI": true,
+  "image": "image.jpg",
+  "handle": "@doguinho_feliz",
+  "caption": "Cachorrinho fofo no centro da cidade 🐶 #pet #fofo",
+  "imageSize": [
+    704,
+    784
+  ],
+  "verdict": "É IA. A anatomia do cachorro está derretida e distorcida, o rosto é borrado, os membros parecem duplicados e o fundo tem ruído artificial. Denunciar foi a atitude certa.",
   "isPrejudicial": false,
   "prejudicialVerdict": ""
 }

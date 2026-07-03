@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "coordinate": [
+      350,
+      150
+    ],
+    "message": "A anatomia do cachorro está derretida e distorcida."
+  },
+  {
+    "coordinate": [
+      420,
+      80
+    ],
+    "message": "O rosto é borrado e sem definição clara."
+  },
+  {
+    "coordinate": [
+      280,
+      300
+    ],
+    "message": "Os membros parecem duplicados ou fundidos."
+  },
+  {
+    "coordinate": [
+      100,
+      600
+    ],
+    "message": "O fundo tem ruído artificial, típico de geração por IA."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@cafe_charmoso",
+  "caption": "Café da esquina ☕✨ #café #charme",
+  "imageSize": [
+    960,
+    640
+  ],
+  "verdict": "É uma foto real. O café na esquina tem placa de neon legível, a iluminação é natural e os detalhes urbanos são consistentes. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

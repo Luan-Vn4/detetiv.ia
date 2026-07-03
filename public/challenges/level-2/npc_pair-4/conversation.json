@@ -1,6 +1,18 @@
 [
-  { "character": "1", "text": "Depois de tanta fake news, agora eu acho que ATÉ a foto do meu cachorro é IA!" },
-  { "character": "2", "text": "Respira. Olha: orelhas, patas e sombra, tudo certinho." },
-  { "character": "1", "text": "Será? Já não sei mais em que acreditar…" },
-  { "character": "2", "text": "Herói, última checagem do bairro: esse doguinho é real ou IA?" }
+  {
+    "character": "1",
+    "text": "Bicicleta encostada numa porta colorida no centro da cidade 🚲"
+  },
+  {
+    "character": "2",
+    "text": "Que cena charmosa! Mas será que é foto real?"
+  },
+  {
+    "character": "1",
+    "text": "Com certeza! As portas de graffiti são reais, vi pessoalmente!"
+  },
+  {
+    "character": "2",
+    "text": "Herói, dá uma olhada: essa foto é confiável ou denúncia?"
+  }
 ]

@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.jpg",
+  "handle": "@paisagem_alpina",
+  "caption": "Vale alpino 🏔️ #paisagem #natureza",
+  "imageSize": [
+    960,
+    524
+  ],
+  "verdict": "É IA. Os galhos das árvores não se conectam ao tronco, a cabana tem textura borrada, os reflexos do rio são inconsistentes, as pedras não têm sombra e os pinheiros têm escala implausível. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

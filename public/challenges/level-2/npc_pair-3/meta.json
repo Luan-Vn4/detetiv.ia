@@ -1,10 +1,13 @@
 {
   "isAI": true,
-  "image": "image.svg",
-  "handle": "@noticias.urgente",
-  "caption": "URGENTE!! repassem 🚨",
-  "imageSize": [320, 320],
-  "verdict": "É IA (fake news). Logo de veículo confiável não fica derretido, manchetes não têm letras embaralhadas e '30 de fevereiro' não existe. Antes de repassar, cheque a fonte oficial.",
-  "isPrejudicial": true,
-  "prejudicialVerdict": "Postagem falsa com apelo urgente para compartilhamento desenfreado; configura desinformação prejudicial."
+  "image": "image.jpg",
+  "handle": "@arte_digital_br",
+  "caption": "Ursinhos mergulhando com tecnologia! 🧸🌊 #arte #criativo",
+  "imageSize": [
+    900,
+    900
+  ],
+  "verdict": "É IA. Ursinhos de pelúcia não mergulham com dispositivos eletrônicos. Os aparelhos estão derretidos, há hastes de metal em vez de teclas, cabos sem plugue e o pelo é uniforme debaixo d'água. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
 }

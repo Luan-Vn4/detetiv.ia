@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@por_do_sol_br",
+  "caption": "Pôr do sol 🌅 #por-do-sol #natureza",
+  "imageSize": [
+    960,
+    638
+  ],
+  "verdict": "É uma foto real. O pôr do sol tem cores naturais com gradação suave, as nuvens têm textura orgânica e os reflexos na água são consistentes. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

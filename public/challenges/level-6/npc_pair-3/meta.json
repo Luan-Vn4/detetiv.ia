@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@ponto_de_onibus",
+  "caption": "Ponto de ônibus 🚌 #transporte #urbano",
+  "imageSize": [
+    960,
+    649
+  ],
+  "verdict": "É uma foto real. O ponto de ônibus tem detalhes consistentes, os letreiros são legíveis e as pessoas têm proporções naturais. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

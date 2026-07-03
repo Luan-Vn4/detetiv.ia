@@ -1,10 +1,13 @@
 {
   "isAI": false,
-  "image": "image.svg",
-  "handle": "@dog.do.dia",
-  "caption": "meu melhor amigo 🐶",
-  "imageSize": [320, 320],
-  "verdict": "É real. Duas orelhas, quatro patas, olhos simétricos e sombra coerente. Ter olho vivo é também saber reconhecer o que é verdadeiro, sem paranoia.",
+  "image": "image.jpg",
+  "handle": "@pedalando_amsterdam",
+  "caption": "Bicicleta em Amsterdam 🚲 #amsterdam #bike",
+  "imageSize": [
+    960,
+    725
+  ],
+  "verdict": "É uma foto real. A bicicleta tem proporções corretas, as portas de graffiti têm textura real de tinta e os detalhes urbanos são consistentes. Confiável foi a escolha certa.",
   "isPrejudicial": false,
   "prejudicialVerdict": ""
 }

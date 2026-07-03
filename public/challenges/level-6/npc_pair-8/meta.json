@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@jardim_florescente",
+  "caption": "Jardim de flores 🌸 #flores #jardim",
+  "imageSize": [
+    960,
+    1440
+  ],
+  "verdict": "É uma foto real. As flores têm variedade natural de cores e tamanhos, as pétalas têm textura orgânica e as folhas têm distribuição realista. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

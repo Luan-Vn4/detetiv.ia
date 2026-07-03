@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.png",
+  "handle": "@maos_de_mestre",
+  "caption": "Mão humana em detalhe ✋ #macro #fotografia",
+  "imageSize": [
+    512,
+    704
+  ],
+  "verdict": "É IA. Há um dedo extra na mão, os dedos médios estão fundidos, a ponta do dedo é achatada, a tatuagem derrete e a sombra é uniforme. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

@@ -2,7 +2,7 @@
 // Estado global do jogo + transições. Mantido simples e centralizado.
 // ============================================================================
 
-import { CONFIG } from "./config";
+import { CONFIG, DEBUG } from "./config";
 import type { Challenge, Screen } from "./types";
 
 const STORAGE_KEY = "detetiv.ia.unlockedLevel";
@@ -54,7 +54,7 @@ export function createState(): GameState {
     current: null,
     lastCorrect: null,
     lastPrejudicialCorrect: null,
-    unlockedLevel: loadUnlockedLevel(),
+    unlockedLevel: DEBUG ? CONFIG.lastLevel : loadUnlockedLevel(),
   };
 }
 

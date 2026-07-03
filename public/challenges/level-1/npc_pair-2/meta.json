@@ -1,10 +1,13 @@
 {
   "isAI": false,
-  "image": "image.svg",
-  "handle": "@meu.cantinho",
-  "caption": "bom dia com verdinho 🌿",
-  "imageSize": [320, 320],
-  "verdict": "É real. As folhas se repetem com pequenas variações naturais, a sombra cai num lado só e nada está deformado. Nem toda foto bonita é IA — desconfiar de tudo também atrapalha.",
+  "image": "image.jpg",
+  "handle": "@passeio_na_praça",
+  "caption": "Outono na praça da cidade 🍁 #natureza #outono",
+  "imageSize": [
+    640,
+    480
+  ],
+  "verdict": "É uma foto real. As folhas caídas têm distribuição natural, a árvore tem textura orgânica e a pessoa ao fundo tem proporções reais. Confiável foi a escolha certa.",
   "isPrejudicial": false,
   "prejudicialVerdict": ""
 }

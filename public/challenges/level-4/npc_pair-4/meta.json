@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.png",
+  "handle": "@ruas_da_espanha",
+  "caption": "Rua na Espanha 🇪🇸 #espanha #viagem",
+  "imageSize": [
+    960,
+    544
+  ],
+  "verdict": "É IA. Há inconsistência de sombra e luz, flores supersaturadas, paralelepípedos repetitivos, portas assimétricas e plantas flutuando. Denunciar foi a atitude certa.",
+  "isPrejudicial": true,
+  "prejudicialVerdict": "Esta imagem pode induzir pessoas a acreditarem que estão vendo uma foto real de um destino turístico, gerando expectativas falsas sobre viagens."
+}

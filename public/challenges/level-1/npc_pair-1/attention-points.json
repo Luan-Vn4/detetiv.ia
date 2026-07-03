@@ -1,4 +1,37 @@
 [
-  { "coordinate": [118, 250], "message": "Esta mão tem 6 dedos." },
-  { "coordinate": [214, 150], "message": "Brincos diferentes nas duas orelhas." }
+  {
+    "coordinate": [
+      480,
+      520
+    ],
+    "message": "O papa tem cabeça de leão fundida ao corpo humano — uma impossibilidade física."
+  },
+  {
+    "coordinate": [
+      310,
+      700
+    ],
+    "message": "Os dedos da mão que abençoa estão fundidos e com formato estranho."
+  },
+  {
+    "coordinate": [
+      805,
+      750
+    ],
+    "message": "A mão que segura o cajado tem dedos com espaçamento não natural."
+  },
+  {
+    "coordinate": [
+      360,
+      860
+    ],
+    "message": "Os bordados dourados da estola têm motivos espelhados e sem sentido."
+  },
+  {
+    "coordinate": [
+      500,
+      680
+    ],
+    "message": "A transição entre a pele do leão e o tecido da vestimenta não tem borda natural."
+  }
 ]

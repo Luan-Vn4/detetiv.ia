@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.png",
+  "handle": "@natureza_morta_arte",
+  "caption": "Natureza morta artística 🍇🎨 #arte #pintura",
+  "imageSize": [
+    960,
+    960
+  ],
+  "verdict": "É IA. Há marca d'água do Bing/DALL-E visível, a trama do cesto é achatada, as uvas estão fundidas, as nervuras da abóbora são impossíveis e os objetos flutuam. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

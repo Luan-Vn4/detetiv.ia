@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.png",
+  "handle": "@comprando_no_mercado",
+  "caption": "No supermercado 🛒 #compras #dia-a-dia",
+  "imageSize": [
+    960,
+    1600
+  ],
+  "verdict": "É IA. O texto nas placas é ilegível, os rótulos dos produtos são borrados, não há sombra no chão, a mão esquerda é pequena e indistinta, e a pele facial é lisa sem poros. Denunciar foi a atitude certa.",
+  "isPrejudicial": true,
+  "prejudicialVerdict": "Esta imagem retrata uma pessoa que não existe em um contexto cotidiano, o que pode ser usado para criar perfis falsos ou enganar pessoas em redes sociais."
+}

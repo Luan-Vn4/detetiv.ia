@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@gatinho_fofo",
+  "caption": "Gatinho na grama 🐱 #gato #fofo",
+  "imageSize": [
+    960,
+    646
+  ],
+  "verdict": "É uma foto real. O gato preto e branco tem textura de pelo natural, a grama tem variabilidade orgânica e a iluminação é consistente. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "coordinate": [
+      360,
+      365
+    ],
+    "message": "As sobrancelhas são assimétricas — formatos e arcos diferentes."
+  },
+  {
+    "coordinate": [
+      380,
+      490
+    ],
+    "message": "As pupilas são irregulares e os reflexos não coincidem."
+  },
+  {
+    "coordinate": [
+      250,
+      560
+    ],
+    "message": "As orelhas são borradas, sem definição de cartilagem."
+  },
+  {
+    "coordinate": [
+      510,
+      720
+    ],
+    "message": "Os dentes são uniformes demais, com sorriso colado."
+  },
+  {
+    "coordinate": [
+      510,
+      510
+    ],
+    "message": "A pele é plástica, sem poros, com brilho artificial."
+  },
+  {
+    "coordinate": [
+      560,
+      30
+    ],
+    "message": "Há um fio de cabelo isolado apontando para cima."
+  }
+]

@@ -1,4 +1,37 @@
 [
-  { "coordinate": [160, 96], "message": "Texto sem sentido: 'BNACO CETNRAL'." },
-  { "coordinate": [243, 150], "message": "Janelas tortas e derretendo." }
+  {
+    "coordinate": [
+      260,
+      330
+    ],
+    "message": "A pata do urso derrete no corpo do violão, sem separação clara."
+  },
+  {
+    "coordinate": [
+      430,
+      330
+    ],
+    "message": "A pata direita não tem dedos individuais visíveis."
+  },
+  {
+    "coordinate": [
+      465,
+      130
+    ],
+    "message": "O texto na cabeça do violão é ilegível — letras sem sentido."
+  },
+  {
+    "coordinate": [
+      270,
+      340
+    ],
+    "message": "O buraco de som do violão está deformado e irregular."
+  },
+  {
+    "coordinate": [
+      180,
+      320
+    ],
+    "message": "O pelo do urso tem textura plástica e artificial."
+  }
 ]

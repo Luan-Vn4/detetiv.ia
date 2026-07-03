@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@livraria_campus",
+  "caption": "Livraria do campus 📚 #livros #estudo",
+  "imageSize": [
+    960,
+    640
+  ],
+  "verdict": "É uma foto real. As lombadas dos livros têm variedade natural, as prateleiras têm perspectiva consistente e a iluminação é orgânica. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

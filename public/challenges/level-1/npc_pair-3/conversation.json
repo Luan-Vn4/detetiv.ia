@@ -1,6 +1,18 @@
 [
-  { "character": "1", "text": "Tirei essa foto da fachada do banco no centro. Tá ótima!" },
-  { "character": "2", "text": "Você tirou mesmo? As letras da placa estão todas embaralhadas…" },
-  { "character": "1", "text": "Deixa de implicância, ninguém repara nisso." },
-  { "character": "2", "text": "Herói, olha o texto da placa: foto real ou imagem de IA?" }
+  {
+    "character": "1",
+    "text": "OLHA ISSO! Um urso tocando violão na praça! Incrível!!!"
+  },
+  {
+    "character": "2",
+    "text": "Um urso... tocando violão? Sério mesmo?"
+  },
+  {
+    "character": "1",
+    "text": "Tá na internet, deve ser verdade! Que talento!"
+  },
+  {
+    "character": "2",
+    "text": "Herói, essa imagem é confiável ou merece denúncia?"
+  }
 ]

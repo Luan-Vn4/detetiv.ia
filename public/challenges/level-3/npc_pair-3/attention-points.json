@@ -1,0 +1,37 @@
+[
+  {
+    "coordinate": [
+      905,
+      934
+    ],
+    "message": "Há uma marca d'água de IA visível no canto inferior."
+  },
+  {
+    "coordinate": [
+      346,
+      842
+    ],
+    "message": "A pata do gato é simplificada, sem dedos definidos."
+  },
+  {
+    "coordinate": [
+      411,
+      912
+    ],
+    "message": "O mostrador do relógio está completamente em branco."
+  },
+  {
+    "coordinate": [
+      223,
+      136
+    ],
+    "message": "A folhagem ao fundo é borrada e artificial."
+  },
+  {
+    "coordinate": [
+      201,
+      931
+    ],
+    "message": "A mão está escondida ou mal formada."
+  }
+]

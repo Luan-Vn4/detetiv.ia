@@ -1,0 +1,37 @@
+[
+  {
+    "coordinate": [
+      391,
+      164
+    ],
+    "message": "Há um dedo extra ou nub na mão."
+  },
+  {
+    "coordinate": [
+      221,
+      216
+    ],
+    "message": "Os dedos médios estão fundidos, sem separação."
+  },
+  {
+    "coordinate": [
+      338,
+      84
+    ],
+    "message": "A ponta do dedo é achatada e pouco natural."
+  },
+  {
+    "coordinate": [
+      426,
+      451
+    ],
+    "message": "A tatuagem parece derreter na pele."
+  },
+  {
+    "coordinate": [
+      304,
+      587
+    ],
+    "message": "A sombra é uniforme e borrada, sem variação natural."
+  }
+]

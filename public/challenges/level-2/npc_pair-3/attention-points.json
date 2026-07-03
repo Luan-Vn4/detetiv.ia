@@ -1,5 +1,37 @@
 [
-  { "coordinate": [92, 52], "message": "Logo do jornal derretido/ilegível." },
-  { "coordinate": [168, 150], "message": "Manchete com letras trocadas." },
-  { "coordinate": [250, 264], "message": "Data impossível: 30 de fevereiro." }
+  {
+    "coordinate": [
+      738,
+      412
+    ],
+    "message": "O dispositivo eletrônico está derretido e malformado."
+  },
+  {
+    "coordinate": [
+      289,
+      578
+    ],
+    "message": "Há hastes de metal em vez de teclas no aparelho."
+  },
+  {
+    "coordinate": [
+      683,
+      721
+    ],
+    "message": "O cabo não tem plugue na extremidade."
+  },
+  {
+    "coordinate": [
+      358,
+      443
+    ],
+    "message": "A pata do urso atravessa o dispositivo de forma impossível."
+  },
+  {
+    "coordinate": [
+      520,
+      262
+    ],
+    "message": "O pelo é uniforme e seco mesmo debaixo d'água."
+  }
 ]

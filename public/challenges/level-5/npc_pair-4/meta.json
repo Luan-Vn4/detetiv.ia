@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.jpg",
+  "handle": "@arquivo_historico",
+  "caption": "Retrato histórico 📷 #história #arquivo",
+  "imageSize": [
+    960,
+    1292
+  ],
+  "verdict": "É IA. As lentes dos óculos estão distorcidas, o lenço de bolso tem padrão artificial, as mãos são deformadas, o nó da gravata está desalinhado e as orelhas não têm detalhe. Denunciar foi a atitude certa.",
+  "isPrejudicial": true,
+  "prejudicialVerdict": "Esta imagem falsifica um retrato histórico, o que pode distorcer a compreensão de eventos e personagens reais da história."
+}

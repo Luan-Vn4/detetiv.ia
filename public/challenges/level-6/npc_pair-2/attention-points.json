@@ -1,0 +1,37 @@
+[
+  {
+    "coordinate": [
+      490,
+      470
+    ],
+    "message": "O texto na camiseta é ilegível — 'ARGE...' não forma palavras."
+  },
+  {
+    "coordinate": [
+      480,
+      605
+    ],
+    "message": "Mais texto ilegível na camiseta: 'ANTIDTES' não é uma palavra real."
+  },
+  {
+    "coordinate": [
+      775,
+      905
+    ],
+    "message": "A mão esquerda é borrada, sem dedos definidos."
+  },
+  {
+    "coordinate": [
+      310,
+      850
+    ],
+    "message": "As pontas dos dedos direitos são indistintas."
+  },
+  {
+    "coordinate": [
+      380,
+      100
+    ],
+    "message": "O cabelo se mistura com o céu, sem borda definida."
+  }
+]

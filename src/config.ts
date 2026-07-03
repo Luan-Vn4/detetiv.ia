@@ -41,6 +41,9 @@ export const CONFIG = {
   interactRadius: 22, // distância p/ poder conversar com um par
 } as const;
 
+/** Flag de debug: true quando executado via `npm run dev:debug` (VITE_DEBUG=true). */
+export const DEBUG: boolean = import.meta.env.VITE_DEBUG === "true";
+
 /** Quanto de alienação um erro custa, escalando com o nível. */
 export function alienationPenalty(level: number): number {
   return CONFIG.alienationOnWrongBase + (level - 1) * CONFIG.alienationOnWrongPerLevel;

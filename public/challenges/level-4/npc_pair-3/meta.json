@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@comida_boa_br",
+  "caption": "Comida indiana deliciosa 🍛 #comida #índia",
+  "imageSize": [
+    960,
+    720
+  ],
+  "verdict": "É uma foto real. O prato de curry/tandoori tem texturas alimentares naturais, as cores são consistentes e os detalhes do prato são realistas. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "coordinate": [
+      865,
+      245
+    ],
+    "message": "Os galhos da árvore não se conectam ao tronco — parecem flutuar."
+  },
+  {
+    "coordinate": [
+      660,
+      375
+    ],
+    "message": "A cabana tem textura borrada, como se fosse colada."
+  },
+  {
+    "coordinate": [
+      520,
+      490
+    ],
+    "message": "Os reflexos do rio são inconsistentes com as margens."
+  },
+  {
+    "coordinate": [
+      160,
+      500
+    ],
+    "message": "As pedras do primeiro plano não têm sombra adequada."
+  },
+  {
+    "coordinate": [
+      180,
+      260
+    ],
+    "message": "Os pinheiros têm escala implausível em relação à encosta."
+  },
+  {
+    "coordinate": [
+      420,
+      210
+    ],
+    "message": "Há patches de neve inconsistentes no pico distante."
+  }
+]

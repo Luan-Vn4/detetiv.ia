@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.png",
+  "handle": "@arte_fantasia",
+  "caption": "Elfo ciborgue, que arte! 🤖🧝 #fantasia #arte",
+  "imageSize": [
+    960,
+    960
+  ],
+  "verdict": "É IA. As orelhas são assimétricas, as íris têm cores diferentes, o diadema parece flutuar, o cabelo tem textura de cera e a armadura do ombro se dissolve. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

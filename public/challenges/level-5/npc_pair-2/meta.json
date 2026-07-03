@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.png",
+  "handle": "@retrato_p&b",
+  "caption": "Retrato em preto e branco 🖤 #fotografia #arte",
+  "imageSize": [
+    960,
+    1920
+  ],
+  "verdict": "É IA. A pele tem textura de porcelana sem poros, os olhos têm estilo anime, as mãos são simplificadas, as linhas do pagode são perfeitas demais e o padrão do quimono é repetitivo. Denunciar foi a atitude certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

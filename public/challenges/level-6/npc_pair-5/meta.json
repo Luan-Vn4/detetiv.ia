@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@praca_urbana",
+  "caption": "Praça com mercado 🏪 #urbano #mercado",
+  "imageSize": [
+    960,
+    540
+  ],
+  "verdict": "É uma foto real. A praça urbana com barracas de mercado tem perspectiva consistente, as tendas têm texturas reais e as pessoas têm proporções naturais. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

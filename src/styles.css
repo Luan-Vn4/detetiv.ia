@@ -505,29 +505,16 @@ img {
 .marker {
   position: absolute;
   transform: translate(-50%, -50%);
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .marker .ring {
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--mc-red);
+  width: 14px;
+  height: 14px;
+  background: var(--mc-red);
   border-radius: 50%;
-  box-shadow:
-    0 0 0 2px var(--mc-parch-light),
-    0 0 0 4px var(--mc-red-dark),
-    0 0 8px rgba(0, 0, 0, 0.4);
-  animation: pulse 1s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.18);
-  }
+  box-shadow: 0 0 0 2px var(--mc-parch-light), 0 0 6px rgba(0, 0, 0, 0.5);
 }
 
 .marker .label {
@@ -535,7 +522,10 @@ img {
   left: 50%;
   top: 110%;
   transform: translateX(-50%);
-  white-space: nowrap;
+  white-space: normal;
+  width: max-content;
+  max-width: 220px;
+  text-align: center;
   background: var(--mc-blue-deep);
   color: var(--mc-parch-light);
   font-size: clamp(11px, 1.8vh, 16px);
@@ -543,6 +533,22 @@ img {
   border: 2px solid var(--mc-gold-dark);
   border-radius: 5px;
   text-shadow: 1px 1px 0 #000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease-in-out;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.marker:hover,
+.marker:focus-visible {
+  z-index: 999;
+}
+
+.marker:hover .label,
+.marker:focus-visible .label {
+  opacity: 1;
+  visibility: visible;
 }
 
 .marker .label::before {

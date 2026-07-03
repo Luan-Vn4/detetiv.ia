@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.jpg",
+  "handle": "@mulher_na_rua",
+  "caption": "Mulher na rua 🚶 #urbano #pessoas",
+  "imageSize": [
+    960,
+    1200
+  ],
+  "verdict": "É IA. O texto na camiseta é ilegível ('ARGE...' e 'ANTIDTES'), a mão esquerda é borrada, as pontas dos dedos direitos são indistintas, o fundo é borrado e o cabelo se mistura com o céu. Denunciar foi a atitude certa.",
+  "isPrejudicial": true,
+  "prejudicialVerdict": "Esta imagem retrata uma pessoa que não existe, o que pode ser usado para criar identidades falsas ou perfis fraudulentos em redes sociais."
+}

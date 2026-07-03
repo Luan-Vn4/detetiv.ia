@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@perspectiva_urbana",
+  "caption": "Escada rolante vista de cima 🏢 #perspectiva",
+  "imageSize": [
+    656,
+    1448
+  ],
+  "verdict": "É uma foto real. A perspectiva top-down da escada rolante é consistente, os degraus têm textura metálica real e os detalhes mecânicos são precisos. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

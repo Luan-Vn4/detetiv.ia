@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@shopping_em_dia",
+  "caption": "Shopping iluminado ✨ #shopping #natal",
+  "imageSize": [
+    960,
+    640
+  ],
+  "verdict": "É uma foto real. A galeria do shopping tem perspectiva consistente, a Starbucks ao fundo é legível e os detalhes arquitetônicos são naturais. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

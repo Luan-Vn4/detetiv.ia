@@ -1,0 +1,13 @@
+{
+  "isAI": true,
+  "image": "image.jpg",
+  "handle": "@sorriso_feliz",
+  "caption": "Sorriso bonito 😊 #retrato #pessoa",
+  "imageSize": [
+    1024,
+    1024
+  ],
+  "verdict": "É IA. As sobrancelhas são assimétricas, as pupilas são irregulares, as orelhas são borradas, os dentes são uniformes demais, a pele é plástica sem poros e há um fio de cabelo isolado. Denunciar foi a atitude certa.",
+  "isPrejudicial": true,
+  "prejudicialVerdict": "Esta imagem retrata uma pessoa que não existe, o que pode ser usado para criar identidades falsas, perfis fraudulentos ou catfishing em redes sociais."
+}

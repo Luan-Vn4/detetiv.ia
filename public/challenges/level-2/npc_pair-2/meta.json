@@ -1,10 +1,13 @@
 {
-  "isAI": true,
-  "image": "image.svg",
-  "handle": "@futebol.news",
-  "caption": "QUE GOLAÇO! 🔥⚽",
-  "imageSize": [320, 320],
-  "verdict": "É IA. A luz vem da direita, mas a sombra cai para a esquerda — fisicamente impossível. Some isso à mão deformada e está claro. Cheque luz x sombra sempre.",
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@sp_retro",
+  "caption": "São Paulo antigo, que saudade! 📷 #retrô #sp",
+  "imageSize": [
+    960,
+    977
+  ],
+  "verdict": "É uma foto real. A placa da loja é legível em português ('Eletrotecnica Benê' com telefone), a textura do concreto é orgânica e os detalhes são consistentes. Confiável foi a escolha certa.",
   "isPrejudicial": false,
   "prejudicialVerdict": ""
 }

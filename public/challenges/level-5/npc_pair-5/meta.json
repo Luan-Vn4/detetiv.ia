@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@estudando_sempre",
+  "caption": "Alunos estudando 📖 #biblioteca #estudo",
+  "imageSize": [
+    960,
+    720
+  ],
+  "verdict": "É uma foto real. Os alunos têm proporções naturais, a iluminação da biblioteca é consistente e os livros têm texturas orgânicas. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

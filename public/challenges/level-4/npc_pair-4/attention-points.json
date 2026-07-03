@@ -1,0 +1,37 @@
+[
+  {
+    "coordinate": [
+      120,
+      380
+    ],
+    "message": "Há inconsistência entre sombra e luz na cena."
+  },
+  {
+    "coordinate": [
+      120,
+      90
+    ],
+    "message": "As flores têm saturação excessiva, pouco natural."
+  },
+  {
+    "coordinate": [
+      720,
+      470
+    ],
+    "message": "Os paralelepípedos são repetitivos, sem variação."
+  },
+  {
+    "coordinate": [
+      410,
+      420
+    ],
+    "message": "As portas são assimétricas, com tamanhos diferentes."
+  },
+  {
+    "coordinate": [
+      370,
+      480
+    ],
+    "message": "As plantas parecem flutuar sem base."
+  }
+]

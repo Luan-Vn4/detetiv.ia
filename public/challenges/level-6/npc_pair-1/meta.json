@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@metro_design",
+  "caption": "Estação de metrô 🚇 #design #arquitetura",
+  "imageSize": [
+    960,
+    423
+  ],
+  "verdict": "É uma foto real. A estação de metrô Westfriedhof tem iluminação colorida consistente, os azulejos têm textura real e a perspectiva arquitetônica é correta. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@cafezeiro_da_esquina",
+  "caption": "Cafézinho ☕ #café #manhã",
+  "imageSize": [
+    960,
+    720
+  ],
+  "verdict": "É uma foto real. A xícara de café sobre o mármore tem reflexos naturais, a textura da mesa é orgânica e os detalhes são consistentes. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

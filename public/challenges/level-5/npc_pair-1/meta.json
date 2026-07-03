@@ -1,0 +1,13 @@
+{
+  "isAI": false,
+  "image": "image.jpg",
+  "handle": "@vida_universitaria",
+  "caption": "Campus universitário 🎓 #universidade #arquitetura",
+  "imageSize": [
+    960,
+    996
+  ],
+  "verdict": "É uma foto real. O prédio do campus tem arquitetura consistente, as janelas têm reflexos naturais e os materiais de construção são realistas. Confiável foi a escolha certa.",
+  "isPrejudicial": false,
+  "prejudicialVerdict": ""
+}

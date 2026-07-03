@@ -29,7 +29,7 @@ export function createFeedback(
     const left = (p.coordinate[0] / iw) * 100;
     const top = (p.coordinate[1] / ih) * 100;
     imgWrap.append(
-      el("div", { class: "marker", style: `left:${left}%;top:${top}%` }, [
+      el("div", { class: "marker", style: `left:${left}%;top:${top}%`, tabindex: "0" }, [
         el("div", { class: "ring" }),
         el("div", { class: "label" }, [p.message]),
       ]),

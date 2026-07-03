@@ -1,0 +1,51 @@
+[
+  {
+    "coordinate": [
+      820,
+      58
+    ],
+    "message": "O texto na placa azul é ilegível — palavras sem sentido."
+  },
+  {
+    "coordinate": [
+      400,
+      70
+    ],
+    "message": "O texto no banner laranja é embaralhado."
+  },
+  {
+    "coordinate": [
+      175,
+      520
+    ],
+    "message": "Os rótulos dos produtos amarelos são ilegíveis."
+  },
+  {
+    "coordinate": [
+      820,
+      460
+    ],
+    "message": "As embalagens nas prateleiras são borradas, sem marcas reais."
+  },
+  {
+    "coordinate": [
+      480,
+      1450
+    ],
+    "message": "Não há sombra coerente no chão sob a mulher."
+  },
+  {
+    "coordinate": [
+      675,
+      820
+    ],
+    "message": "A mão esquerda é pequena e indistinta, com dedos mal separados."
+  },
+  {
+    "coordinate": [
+      480,
+      170
+    ],
+    "message": "A pele facial é lisa e sem poros, com textura de cera."
+  }
+]

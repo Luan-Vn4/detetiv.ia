@@ -1,6 +1,18 @@
 [
-  { "character": "1", "text": "Bairro novo, mesma confusão. Essa foto do café é IA, aposto." },
-  { "character": "2", "text": "Hmm, parece bem comum… uma xícara numa mesa. Cadê o erro?" },
-  { "character": "1", "text": "Tem que ter um pegadinha aí!" },
-  { "character": "2", "text": "Herói, decide por nós: confiável ou IA?" }
+  {
+    "character": "1",
+    "text": "Olha que cachorro fofo que encontrei no centro da cidade!"
+  },
+  {
+    "character": "2",
+    "text": "Nossa, que fofo! Mas... ele não tá meio estranho?"
+  },
+  {
+    "character": "1",
+    "text": "Estranho como? É só um cachorrinho feliz!"
+  },
+  {
+    "character": "2",
+    "text": "Herói, examina essa imagem: é confiável ou denúncia?"
+  }
 ]
