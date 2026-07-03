@@ -250,7 +250,7 @@ export function createCafe(ctx: CanvasRenderingContext2D, W: number, H: number):
     // Base de parede — tijolos com sombra de junção ao piso.
     drawWallSurface(ctx, W, H, {
       topHeight: 14,
-      sideWidth: 12,
+      sideWidth: 4,
       wallColor: "#7a4828",
       shadowColor: "#3a2010",
       trimColor: "#5a3018",
@@ -278,25 +278,22 @@ export function createCafe(ctx: CanvasRenderingContext2D, W: number, H: number):
 
     // Paredes laterais com janelas.
     ctx.fillStyle = brickBase;
-    ctx.fillRect(0, 0, 10, H);
-    ctx.fillRect(W - 10, 0, 10, H);
+    ctx.fillRect(0, 0, 4, H);
+    ctx.fillRect(W - 4, 0, 4, H);
 
     function drawWindow(sx: number, sy: number): void {
       ctx.fillStyle = "#3a2a1a";
-      ctx.fillRect(sx - 1, sy - 1, 10, 32);
+      ctx.fillRect(sx, sy, 4, 24);
       ctx.fillStyle = windowLit;
-      ctx.fillRect(sx, sy, 8, 30);
+      ctx.fillRect(sx + 1, sy + 1, 2, 22);
       ctx.globalAlpha = 0.25;
       ctx.fillStyle = windowLit;
-      ctx.fillRect(sx - 2, sy - 2, 12, 34);
+      ctx.fillRect(sx - 1, sy - 1, 6, 26);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#4a3018";
-      ctx.fillRect(sx + 3, sy, 2, 30);
-      ctx.fillRect(sx, sy + 14, 8, 2);
     }
 
-    drawWindow(1, 50);
-    drawWindow(W - 9, 50);
+    drawWindow(0, 50);
+    drawWindow(W - 4, 50);
 
     // Quadros pequenos ao longo da parede superior.
     ctx.fillStyle = "#4a3018";
@@ -438,8 +435,8 @@ export function createCafe(ctx: CanvasRenderingContext2D, W: number, H: number):
     // Paredes (tijolo + janelas).
     result.push({ x: 0, y: 0, w: W, h: 12 });
     result.push({ x: 0, y: H - 12, w: W, h: 12 });
-    result.push({ x: 0, y: 0, w: 10, h: H });
-    result.push({ x: W - 10, y: 0, w: 10, h: H });
+    result.push({ x: 0, y: 0, w: 4, h: H });
+    result.push({ x: W - 4, y: 0, w: 4, h: H });
 
     for (const p of PROPS) {
       const fp = propFootprint(p.kind);

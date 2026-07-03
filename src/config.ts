@@ -39,6 +39,10 @@ export const CONFIG = {
   // --- Mundo (overworld) ---
   playerSpeed: 0.9, // px por frame na resolução base
   interactRadius: 22, // distância p/ poder conversar com um par
+
+  // --- Lupa (ferramenta de inspeção, 1 uso por nível) ---
+  lupeRevealMs: 2000, // tempo que a pista fica visível após acertar o clique
+  lupeClickRadiusPx: 100, // raio de tolerância (em px da imagem natural)
 } as const;
 
 /** Flag de debug: true quando executado via `npm run dev:debug` (VITE_DEBUG=true). */

@@ -252,7 +252,10 @@ export function createOverworld(): Overworld {
   function setLevel(lvl: number, challenges: Challenge[]): void {
     activeScenario = scenarioForLevel(scenarios, lvl);
     activeSolids = activeScenario.solids();
-    npcs = challenges.map((c, i) => ({ pair: c.pair, x: SPOTS[i].x, y: SPOTS[i].y }));
+    npcs = challenges.map((c, i) => {
+      const ov = activeScenario.spotOverrides?.[i];
+      return { pair: c.pair, x: ov?.x ?? SPOTS[i].x, y: ov?.y ?? SPOTS[i].y };
+    });
     player.x = W / 2;
     player.y = H / 2 + 12;
   }

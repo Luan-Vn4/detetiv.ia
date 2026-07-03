@@ -3,21 +3,27 @@
 // ============================================================================
 
 import { el } from "../util";
+import { INPUT_LABEL } from "./input-labels";
 
 export function titleScreen(onStart: () => void): HTMLElement {
-  const panel = el("div", { class: "panel" }, [
-    el("div", { class: "bigscreen" }, [
-      el("div", { class: "hero-emoji" }, ["🦸"]),
-      el("h1", {}, ["Detetiv.ia"]),
-      el("p", {}, [
-        "Você é o herói contra as fake news feitas por IA. Ande pela cidade, " +
-          "investigue as discussões e desmascare as imagens falsas antes que a " +
-          "ALIENAÇÃO tome conta.",
+  // Tela de título: sem cartão de pergaminho — a arte de fundo (telhado à
+  // noite com lua) fica visível. Título no topo (junto à lua), subtítulo e
+  // prompt de início flutuando na base. Os demais menus continuam usando
+  // .bigscreen; apenas o título usa .title-overlay transparente.
+  const panel = el("div", { class: "panel panel--start" }, [
+    el("div", { class: "title-overlay" }, [
+      el("h1", { class: "title-overlay__title" }, ["Detetiv.ia"]),
+      el("div", { class: "title-overlay__bottom" }, [
+        el("p", { class: "title-overlay__subtitle" }, [
+          "Você é uma detetive contra as fake news feitas por IA. Ande pela cidade, " +
+            "investigue as discussões e desmascare as imagens falsas antes que a " +
+            "ALIENAÇÃO tome conta.",
+        ]),
+        el("p", { class: "title-overlay__hint" }, [
+          `${INPUT_LABEL.move}: andar  •  ${INPUT_LABEL.action}: investigar`,
+        ]),
+        el("div", { class: "start" }, [`▶ ${INPUT_LABEL.start} PARA COMEÇAR`]),
       ]),
-      el("p", { style: "font-size:0.8em;opacity:0.9" }, [
-        "Setas/WASD: andar  •  ESPAÇO: investigar",
-      ]),
-      el("div", { class: "start" }, ["▶ ESPAÇO PARA COMEÇAR"]),
     ]),
   ]);
   panel.addEventListener("click", onStart);
@@ -47,7 +53,7 @@ export function levelSelectScreen(
     buttons.push(btn);
   }
 
-  const panel = el("div", { class: "panel" }, [
+  const panel = el("div", { class: "panel panel--menu" }, [
     el("div", { class: "bigscreen" }, [
       el("h1", {}, ["SELECIONE A FASE"]),
       el("div", { class: "level-grid" }, buttons),
@@ -85,7 +91,7 @@ export function pauseMenuScreen(
 }
 
 export function levelUpScreen(level: number, onContinue: () => void): HTMLElement {
-  const panel = el("div", { class: "panel" }, [
+  const panel = el("div", { class: "panel panel--menu" }, [
     el("div", { class: "bigscreen" }, [
       el("h1", {}, ["BAIRRO LIMPO!"]),
       el("p", {}, [
@@ -95,7 +101,7 @@ export function levelUpScreen(level: number, onContinue: () => void): HTMLElemen
       el("p", { style: "font-family:'Press Start 2P';font-size:0.7em" }, [
         `FASE ${level - 1} CONCLUÍDA`,
       ]),
-      el("div", { class: "start" }, ["▶ ESPAÇO PARA CONTINUAR"]),
+      el("div", { class: "start" }, [`▶ ${INPUT_LABEL.start} PARA CONTINUAR`]),
     ]),
   ]);
   panel.addEventListener("click", onContinue);
@@ -111,12 +117,12 @@ export function gameOverScreen(
     reason === "alien"
       ? "A alienação tomou conta. Você parou de enxergar os detalhes falsos…"
       : "O tempo acabou. As fake news se espalharam rápido demais.";
-  const panel = el("div", { class: "panel" }, [
+  const panel = el("div", { class: "panel panel--menu" }, [
     el("div", { class: "bigscreen" }, [
       el("h1", { style: "color:var(--mc-red)" }, ["FIM DE JOGO"]),
       el("p", {}, [msg]),
       el("p", { style: "font-family:'Press Start 2P';font-size:0.7em" }, [`PONTOS: ${score}`]),
-      el("div", { class: "start" }, ["▶ ESPAÇO PARA VOLTAR"]),
+      el("div", { class: "start" }, [`▶ ${INPUT_LABEL.start} PARA VOLTAR`]),
     ]),
   ]);
   panel.addEventListener("click", onRetry);
@@ -124,16 +130,15 @@ export function gameOverScreen(
 }
 
 export function winScreen(score: number, onRetry: () => void): HTMLElement {
-  const panel = el("div", { class: "panel" }, [
+  const panel = el("div", { class: "panel panel--menu" }, [
     el("div", { class: "bigscreen" }, [
-      el("div", { class: "hero-emoji" }, ["🏆"]),
       el("h1", {}, ["CIDADE LÚCIDA!"]),
       el("p", {}, [
         "Você atravessou todos os bairros mantendo o olho vivo. A população " +
           "aprendeu a duvidar e a checar antes de compartilhar.",
       ]),
       el("p", { style: "font-family:'Press Start 2P';font-size:0.7em" }, [`PONTOS: ${score}`]),
-      el("div", { class: "start" }, ["▶ ESPAÇO PARA VOLTAR"]),
+      el("div", { class: "start" }, [`▶ ${INPUT_LABEL.start} PARA VOLTAR`]),
     ]),
   ]);
   panel.addEventListener("click", onRetry);

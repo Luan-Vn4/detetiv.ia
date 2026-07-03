@@ -40,6 +40,8 @@ export interface GameState {
   lastCorrect: boolean | null; // resultado IA/real do último julgamento
   lastPrejudicialCorrect: boolean | null; // resultado prejudicial do último julgamento
   unlockedLevel: number; // nível máximo desbloqueado (persistido)
+  lupeUsedThisLevel: boolean; // lupa já foi usada no nível atual
+  lupeHintShown: boolean; // balão de dica da lupa já foi mostrado no nível atual
 }
 
 export function createState(): GameState {
@@ -55,6 +57,8 @@ export function createState(): GameState {
     lastCorrect: null,
     lastPrejudicialCorrect: null,
     unlockedLevel: DEBUG ? CONFIG.lastLevel : loadUnlockedLevel(),
+    lupeUsedThisLevel: false,
+    lupeHintShown: false,
   };
 }
 

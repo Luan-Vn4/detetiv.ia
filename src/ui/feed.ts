@@ -6,7 +6,8 @@
 // Depois chama onChoose com o Judgment completo (saidAI + reportedPrejudicial).
 // ============================================================================
 
-import type { Challenge, Judgment } from "../types";
+import { CONFIG } from "../config";
+import type { AttentionPoint, Challenge, Judgment } from "../types";
 import { el } from "../util";
 
 /** Gera um número aleatório decorativo (likes/comentários). */
@@ -34,6 +35,10 @@ function avatarLetter(handle: string): string {
 export function createFeed(
   challenge: Challenge,
   onChoose: (judgment: Judgment) => void,
+  lupeUsed: boolean,
+  onLupeUsed: () => void,
+  lupeHintShown: boolean,
+  onLupeHintShown: () => void,
 ): HTMLElement {
   const m = challenge.meta;
   const handle = m.handle ?? "@perfil_qualquer";
@@ -56,6 +61,105 @@ export function createFeed(
   const postImage = el("div", { class: "post-image-wrap" }, [
     el("img", { src: challenge.imageUrl, alt: "Post a ser analisado" }),
   ]);
+
+  // ---- Botão da lupa (1 uso por nível) ----
+  const lupeBtn = el("button", { class: "lupe-btn", "aria-label": "Usar lupa" }, ["🔍"]);
+  if (lupeUsed) lupeBtn.classList.add("lupe-btn--used");
+  postImage.append(lupeBtn);
+
+  // ---- Balão de dica da lupa (mostrado na 1ª interação do nível) ----
+  if (!lupeHintShown) {
+    const hint = el("div", { class: "lupe-hint" }, [
+      "Use a lupa 🔍 para procurar pistas na imagem!",
+    ]);
+    postImage.append(hint);
+    onLupeHintShown();
+    // Remove o balão após 4 segundos.
+    window.setTimeout(() => hint.remove(), 4000);
+    // Remove ao clicar na lupa.
+    lupeBtn.addEventListener("click", () => hint.remove(), { once: true });
+  }
+
+  let lupeActive = false;
+
+  /** Converte coordenadas de clique para pixels da imagem natural. */
+  function clickToImageCoords(e: MouseEvent): [number, number] {
+    const img = postImage.querySelector("img");
+    if (!img) return [-1, -1];
+    const rect = img.getBoundingClientRect();
+    const [iw, ih] = challenge.meta.imageSize;
+    const containerAspect = rect.width / rect.height;
+    const imgAspect = iw / ih;
+    let drawW = rect.width;
+    let drawH = rect.height;
+    let offsetX = 0;
+    let offsetY = 0;
+    if (imgAspect > containerAspect) {
+      drawH = rect.width / imgAspect;
+      offsetY = (rect.height - drawH) / 2;
+    } else {
+      drawW = rect.height * imgAspect;
+      offsetX = (rect.width - drawW) / 2;
+    }
+    const dx = e.clientX - rect.left - offsetX;
+    const dy = e.clientY - rect.top - offsetY;
+    return [(dx / drawW) * iw, (dy / drawH) * ih];
+  }
+
+  /** Encontra o ponto de atenção mais próximo dentro do raio de tolerância. */
+  function findNearestPoint(click: [number, number]): AttentionPoint | null {
+    let nearest: AttentionPoint | null = null;
+    let nearestDist: number = CONFIG.lupeClickRadiusPx;
+    for (const p of challenge.attentionPoints) {
+      const ddx = p.coordinate[0] - click[0];
+      const ddy = p.coordinate[1] - click[1];
+      const dist = Math.sqrt(ddx * ddx + ddy * ddy);
+      if (dist <= nearestDist) {
+        nearest = p;
+        nearestDist = dist;
+      }
+    }
+    return nearest;
+  }
+
+  /** Revela um marcador temporário na posição do ponto de atenção. */
+  function revealPoint(point: AttentionPoint): void {
+    const [iw, ih] = challenge.meta.imageSize;
+    const left = (point.coordinate[0] / iw) * 100;
+    const top = (point.coordinate[1] / ih) * 100;
+    const marker = el("div", { class: "marker marker--lupe", style: `left:${left}%;top:${top}%` }, [
+      el("div", { class: "ring" }),
+    ]);
+    postImage.append(marker);
+    window.setTimeout(() => marker.remove(), CONFIG.lupeRevealMs);
+  }
+
+  /** Ativa/desativa o modo lupa (toggle). */
+  lupeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (lupeUsed) return;
+    lupeActive = !lupeActive;
+    lupeBtn.classList.toggle("lupe-btn--active", lupeActive);
+    postImage.classList.toggle("post-image-wrap--lupe", lupeActive);
+  });
+
+  /** Clique na imagem: se lupa ativa, consome o uso e revela pista se acertar. */
+  postImage.addEventListener("click", (e) => {
+    if (!lupeActive || lupeUsed) return;
+    // Ignora cliques no próprio botão da lupa.
+    if (e.target === lupeBtn || lupeBtn.contains(e.target as Node)) return;
+
+    lupeActive = false;
+    lupeUsed = true;
+    lupeBtn.classList.remove("lupe-btn--active");
+    lupeBtn.classList.add("lupe-btn--used");
+    postImage.classList.remove("post-image-wrap--lupe");
+    onLupeUsed();
+
+    const click = clickToImageCoords(e);
+    const point = findNearestPoint(click);
+    if (point) revealPoint(point);
+  });
 
   // ---- Barra de engajamento (decorativa) ----
   const engagement = el("div", { class: "post-engagement" }, [

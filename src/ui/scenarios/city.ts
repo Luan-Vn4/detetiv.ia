@@ -264,7 +264,7 @@ export function createCity(ctx: CanvasRenderingContext2D, W: number, H: number):
     // Base de parede/fachada — elevação com sombra junto ao asfalto.
     drawWallSurface(ctx, W, H, {
       topHeight: 16,
-      sideWidth: 12,
+      sideWidth: 4,
       wallColor: "#34343c",
       shadowColor: "#1a1a1e",
       trimColor: "#2a2a32",
@@ -284,8 +284,8 @@ export function createCity(ctx: CanvasRenderingContext2D, W: number, H: number):
       const h = Math.min(40, H - by);
       const tone = (by / 40) % 3 === 0 ? wallLight : (by / 40) % 3 === 1 ? wallMid : wallDark;
       ctx.fillStyle = tone;
-      ctx.fillRect(0, by, 10, h);
-      ctx.fillRect(W - 10, by, 10, h);
+      ctx.fillRect(0, by, 4, h);
+      ctx.fillRect(W - 4, by, 4, h);
     }
 
     // Grades de janelas na borda superior e inferior.
@@ -325,15 +325,15 @@ export function createCity(ctx: CanvasRenderingContext2D, W: number, H: number):
       }
     };
 
-    drawSideWindows(3);
-    drawSideWindows(W - 5);
+    drawSideWindows(1);
+    drawSideWindows(W - 3);
 
     // Meio-fio/calçada contínua ao longo das fachadas (marcador visual).
     ctx.fillStyle = pal.path;
     ctx.fillRect(10, 12, W - 20, 2);
     ctx.fillRect(10, H - 14, W - 20, 2);
-    ctx.fillRect(10, 12, 2, H - 24);
-    ctx.fillRect(W - 12, 12, 2, H - 24);
+    ctx.fillRect(4, 12, 2, H - 24);
+    ctx.fillRect(W - 6, 12, 2, H - 24);
   }
 
   // ========================================================================
@@ -458,8 +458,8 @@ export function createCity(ctx: CanvasRenderingContext2D, W: number, H: number):
     // Banda de prédios nas bordas.
     result.push({ x: 0, y: 0, w: W, h: 12 });
     result.push({ x: 0, y: H - 12, w: W, h: 12 });
-    result.push({ x: 0, y: 0, w: 10, h: H });
-    result.push({ x: W - 10, y: 0, w: 10, h: H });
+    result.push({ x: 0, y: 0, w: 4, h: H });
+    result.push({ x: W - 4, y: 0, w: 4, h: H });
 
     for (const p of PROPS) {
       const fp = propFootprint(p.kind);

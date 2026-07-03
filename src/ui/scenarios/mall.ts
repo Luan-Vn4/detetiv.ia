@@ -393,12 +393,11 @@ export function createMall(ctx: CanvasRenderingContext2D, W: number, H: number):
   function drawBorder(pal: ScenarioPalette): void {
     void pal;
     const storefrontW = 48;
-    const storefrontH = 48;
 
     // Parede base das lojas — eleva o fundo acima do piso.
     drawWallSurface(ctx, W, H, {
       topHeight: 20,
-      sideWidth: 16,
+      sideWidth: 4,
       wallColor: "#d8c8b0",
       shadowColor: "#5a5040",
       trimColor: "#c8b8a0",
@@ -414,19 +413,10 @@ export function createMall(ctx: CanvasRenderingContext2D, W: number, H: number):
       const w = Math.min(storefrontW, W - sx);
       drawStorefront(sx, H - 20, w, 20, true);
     }
-    // Lojas laterais (3 de ~48px, com pequeno espaço)
-    const sideYStart = 8;
-    for (let sy = sideYStart; sy < H - storefrontH; sy += storefrontH) {
-      drawStorefront(0, sy, 18, storefrontH, false);
-      drawStorefront(W - 18, sy, 18, storefrontH, false);
-    }
-
     // Piso elevado na base das vitrines (banda de parede)
     ctx.fillStyle = "#d8c8b0";
     ctx.fillRect(0, 18, W, 2);
     ctx.fillRect(0, H - 22, W, 2);
-    ctx.fillRect(18, 0, 2, H);
-    ctx.fillRect(W - 20, 0, 2, H);
 
     // Placa suspensa "MALL" no centro superior
     drawHangingSign(W / 2 - 20, 18);
@@ -543,8 +533,8 @@ export function createMall(ctx: CanvasRenderingContext2D, W: number, H: number):
     // Banda de parede das vitrines
     result.push({ x: 0, y: 0, w: W, h: 10 });
     result.push({ x: 0, y: H - 10, w: W, h: 10 });
-    result.push({ x: 0, y: 0, w: 10, h: H });
-    result.push({ x: W - 10, y: 0, w: 10, h: H });
+    result.push({ x: 0, y: 0, w: 4, h: H });
+    result.push({ x: W - 4, y: 0, w: 4, h: H });
 
     // Props
     for (const p of PROPS) {

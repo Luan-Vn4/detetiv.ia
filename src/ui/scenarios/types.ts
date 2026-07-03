@@ -73,6 +73,8 @@ export interface Scenario {
   readonly solids: () => SolidRect[];
   /** Opcional. Fundo em movimento (apenas Metrô, nível 6). */
   readonly movingBackground?: MovingBackground;
+  /** Opcional. Sobrescreve posições de NPC (índice → {x,y}). */
+  readonly spotOverrides?: Record<number, { readonly x: number; readonly y: number }>;
 }
 
 // ============================================================================

@@ -70,6 +70,11 @@ body {
   background: radial-gradient(circle at 50% 25%, #2a2014, #120c07 75%);
   color: var(--mc-ink);
   overflow: hidden;
+  /* Estética pixelada: desativa a suavização de fontes (subpixel AA) em todo
+     o documento. Fontes bitmap (Press Start 2P, VT323) ficam nítidas; fontes
+     vetoriais perdem o anti-aliasing, combinando com o canvas pixelado. */
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Renderização pixelada em todo lugar (sem suavização) */
@@ -77,6 +82,14 @@ canvas,
 img {
   image-rendering: pixelated;
   /* biome-ignore lint/suspicious/noDuplicateProperties: fallback intencional cross-browser (pixelated p/ Chromium; crisp-edges p/ Firefox antigo) */
+  image-rendering: crisp-edges;
+}
+
+/* Fundos raster (imagens .jpg dos painéis) também sem suavização. */
+.panel--start,
+.panel--menu {
+  image-rendering: pixelated;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: fallback cross-browser */
   image-rendering: crisp-edges;
 }
 
@@ -92,6 +105,13 @@ img {
   filter: saturate(calc(1 - var(--alienation) * 0.5)) hue-rotate(calc(var(--alienation) * 18deg))
     contrast(calc(1 + var(--alienation) * 0.25));
   transition: filter 0.6s linear;
+}
+
+/* Pixelização suave na UI DOM: 50% pixelado + 50% original. Aplica-se
+   apenas às camadas de interface (menus, HUD, diálogo, pausa), deixando o
+   canvas do overworld com a própria pixelização interna. */
+.stage > div {
+  filter: url(#pixelate-ui-soft);
 }
 
 /* Tremor sutil que só aparece com alienação alta */
@@ -129,6 +149,23 @@ img {
   animation: glitch-shake 0.18s steps(2) infinite;
 }
 
+/* Sombra CRT visível: faixas de varredura fortes + vinheta escura nos cantos.
+   z-index acima de todos os elementos internos (HUD, menus e pausa). */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%),
+    radial-gradient(circle at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%);
+  background-size:
+    100% 4px,
+    100% 100%;
+  opacity: 0.75;
+}
+
 /* Faixas de varredura/ruído que ficam mais fortes com a alienação */
 .stage::after {
   content: "";
@@ -155,7 +192,7 @@ img {
 }
 
 /* ===========================================================================
-   Painel base: paisagem de grama com textura (diálogo, feed, feedback, telas).
+   Painel base: fundo roxo-azulado com textura (diálogo, feed, feedback, telas).
    =========================================================================== */
 .panel {
   position: absolute;
@@ -166,14 +203,14 @@ img {
   justify-content: center;
   gap: 14px;
   padding: 4% 5%;
-  background-color: var(--mc-grass-2);
+  background-color: #3a2a6a;
   background-image:
-/* tufos claros pontilhados (textura de grama) */
-    radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 2px),
+/* pontos claros (textura sutil) */
+    radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 2px),
     /* sombras miúdas (profundidade) */
-    radial-gradient(rgba(0, 0, 0, 0.09) 2px, transparent 3px),
-    /* gradiente vertical aconchegante */
-    linear-gradient(180deg, var(--mc-grass-1), var(--mc-grass-2) 60%, var(--mc-grass-3));
+    radial-gradient(rgba(0, 0, 0, 0.15) 2px, transparent 3px),
+    /* gradiente vertical roxo-azulado */
+    linear-gradient(180deg, #5a4ab8, #3a2a6a 60%, #2a1a5a);
   background-size:
     22px 22px,
     30px 30px,
@@ -182,6 +219,22 @@ img {
     0 0,
     11px 11px,
     0 0;
+}
+
+/* Tela inicial: imagem de fundo própria. */
+.panel--start {
+  background-image: url("/assets/start-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-color: #2a1a5a;
+}
+
+/* Demais telas de menu: imagem de fundo genérica. */
+.panel--menu {
+  background-image: url("/assets/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-color: #3a2a6a;
 }
 
 /* ===========================================================================
@@ -320,13 +373,13 @@ img {
 .meter__track {
   width: clamp(90px, 16vh, 150px);
   height: 8px;
-  background: rgba(20, 8, 30, 0.55);
+  background: rgba(20, 8, 30, 0.88);
   border: 1px solid var(--mc-ink);
   border-radius: 4px;
   overflow: hidden;
   box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.4),
-    inset 0 1px 2px rgba(0, 0, 0, 0.5);
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .meter__fill {
@@ -514,7 +567,9 @@ img {
   height: 14px;
   background: var(--mc-red);
   border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--mc-parch-light), 0 0 6px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0 0 2px var(--mc-parch-light),
+    0 0 6px rgba(0, 0, 0, 0.5);
 }
 
 .marker .label {
@@ -673,12 +728,16 @@ img {
   box-shadow:
     inset 0 0 0 1px var(--mc-blue-light),
     0 3px 0 rgba(0, 0, 0, 0.45);
-  animation: blink 1s steps(2) infinite;
+  animation: pulse-soft 2s ease-in-out infinite;
 }
 
-@keyframes blink {
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
   50% {
-    opacity: 0;
+    opacity: 0.65;
   }
 }
 
@@ -692,6 +751,144 @@ img {
 .bigscreen .hero-emoji {
   filter: drop-shadow(3px 5px 0 rgba(0, 0, 0, 0.45));
   animation: float 2.6s ease-in-out infinite;
+}
+
+/* ===========================================================================
+   Cartões de menu (seleção / passou / fim / vitória): placa escura
+   semi-transparente com blur, como a placa do subtítulo do título.
+   =========================================================================== */
+.panel--menu .bigscreen {
+  background: rgba(20, 14, 40, 0.35);
+  backdrop-filter: blur(2px);
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  color: #f4ecd8;
+}
+
+.panel--menu .bigscreen p {
+  color: #f4ecd8;
+}
+
+/* Botões de ação nos menus seguem o mesmo estilo limpo do prompt do título. */
+.panel--menu .bigscreen .start {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ===========================================================================
+   Tela de título apenas: overlay transparente sobre a arte de fundo.
+   Diferente do .bigscreen (pergaminho opaco usado nos demais menus), o
+   .title-overlay deixa o telhado à noite com a lua visível — título no topo,
+   subtítulo + prompt na base, ambos com sombra de leitura sobre a arte.
+   =========================================================================== */
+.title-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(14px, 5vh, 40px) clamp(16px, 5vw, 48px);
+  z-index: 1;
+  pointer-events: none;
+  /* Transparente: a imagem .panel--start aparece por trás. */
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Título no topo, perto da lua. Margem superior generosa + safe-area p/ mobile. */
+.title-overlay__title {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(22px, 6vh, 52px);
+  color: var(--mc-gold-light);
+  letter-spacing: 3px;
+  text-align: center;
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0);
+  text-shadow:
+    2px 2px 0 var(--mc-gold-dark),
+    4px 4px 0 var(--mc-blue-deep),
+    -1px -1px 0 #000,
+    0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+/* Base: subtítulo + dica de controles + prompt de início. */
+.title-overlay__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(620px, 92%);
+  /* Reativa cliques apenas nesta região (o painel pai captura o clique). */
+  pointer-events: auto;
+}
+
+.title-overlay__subtitle {
+  font-size: clamp(15px, 2.6vh, 22px);
+  color: #f4ecd8;
+  text-align: center;
+  margin: 0;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(0, 0, 0, 0.7);
+  /* leve placa escura p/ legibilidade sem virar cartão opaco. */
+  background: rgba(20, 14, 40, 0.35);
+  border-radius: 10px;
+  padding: 8px 14px;
+  backdrop-filter: blur(2px);
+}
+
+.title-overlay__hint {
+  font-size: clamp(14px, 2.4vh, 20px);
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* O prompt .start reaproveita o estilo azul/dourado do .bigscreen .start,
+   mas com um tom mais claro e leve brilho para melhor leitura. */
+.title-overlay .start {
+  margin-top: 4px;
+  color: #fff;
+  font-size: clamp(13px, 2.4vh, 19px);
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Mobile (dentro da moldura GBA): garante que o título não saia da tela e a
+   base não cubra o personagem do telhado — usa margens seguras. */
+@media (pointer: coarse), (max-width: 768px) {
+  .title-overlay {
+    padding: 10px 14px;
+  }
+  .title-overlay__title {
+    font-size: clamp(18px, 7vh, 34px);
+    /* sobe o título para junto da lua sem vazar do quadro. */
+    margin-top: 2vh;
+  }
+  .title-overlay__subtitle {
+    font-size: clamp(12px, 2.4vh, 16px);
+    padding: 6px 10px;
+  }
+  .title-overlay__hint {
+    font-size: clamp(12px, 2.4vh, 15px);
+  }
+  .title-overlay .start {
+    font-size: clamp(11px, 2.4vh, 14px);
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
 }
 
 @keyframes float {
@@ -845,6 +1042,115 @@ img {
   object-fit: contain;
   display: block;
   image-rendering: pixelated;
+}
+
+/* ---- Lupa (botão de inspeção, 1 uso por nível) ---- */
+.lupe-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 50;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--mc-gold-dark);
+  border-radius: 50%;
+  background: var(--mc-gold);
+  color: #1a1a1a;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease;
+}
+
+.lupe-btn:hover {
+  filter: brightness(1.15);
+}
+
+.lupe-btn--active {
+  background: var(--mc-red);
+  color: #fff;
+  border-color: var(--mc-parch-light);
+  transform: scale(1.1);
+  box-shadow: 0 0 8px rgba(255, 80, 80, 0.6);
+}
+
+.lupe-btn--used {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+}
+
+/* Balão de dica da lupa (1ª interação do nível). */
+.lupe-hint {
+  position: absolute;
+  top: 44px;
+  right: 6px;
+  z-index: 60;
+  max-width: 180px;
+  background: var(--mc-blue-deep);
+  color: var(--mc-parch-light);
+  font-size: clamp(10px, 1.6vh, 14px);
+  line-height: 1.3;
+  padding: 6px 10px;
+  border: 2px solid var(--mc-gold-dark);
+  border-radius: 6px;
+  text-shadow: 1px 1px 0 #000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  animation: lupe-hint-fade 0.3s ease-out;
+  pointer-events: none;
+}
+
+.lupe-hint::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 12px;
+  border: 5px solid transparent;
+  border-bottom-color: var(--mc-blue-deep);
+}
+
+@keyframes lupe-hint-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post-image-wrap--lupe {
+  cursor: crosshair;
+}
+
+.post-image-wrap--lupe img {
+  cursor: crosshair;
+}
+
+/* Marcador temporário da lupa (sempre visível, some após 2s). */
+.marker--lupe .ring {
+  animation: lupe-pulse 0.6s ease-in-out infinite alternate;
+}
+
+.marker--lupe .label {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes lupe-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.3);
+  }
 }
 
 .post-engagement {
@@ -1102,4 +1408,362 @@ img {
 
 .pause-btn-exit:active {
   box-shadow: 0 2px 0 #601818;
+}
+
+/* ===========================================================================
+   Moldura de dispositivo: TV bezel (desktop) / GameBoy (mobile).
+   O palco 3:2 existente fica intacto dentro de .device__screen; a moldura é
+   puramente decorativa + controles de toque no mobile.
+   =========================================================================== */
+
+/* ---- Desktop (padrão): TV/CRT bezel escuro estilo RetroArch ---- */
+.device {
+  position: relative;
+  padding: 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2c2c30 0%, #18181b 42%, #0b0b0d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    0 18px 48px rgba(0, 0, 0, 0.7);
+}
+
+/* LED de "power" no canto inferior esquerdo do bezel. */
+.device::before {
+  content: "";
+  position: absolute;
+  bottom: 11px;
+  left: 30px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff7a6a, #8a1a10);
+  box-shadow: 0 0 6px rgba(255, 80, 60, 0.85);
+}
+
+.device__screen {
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  padding: 10px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 2px #1a1a1c,
+    inset 0 0 18px rgba(0, 0, 0, 0.9),
+    0 0 0 3px #000;
+}
+
+/* Controles de toque ficam ocultos no desktop. */
+.device__controls {
+  display: none;
+}
+
+/* ---- D-pad: cruz preta de 4 braços ---- */
+.dpad {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  touch-action: none;
+}
+
+.dpad__btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2c2c2c 0%, #0a0a0a 100%);
+  border: 2px solid #000;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: box-shadow 0.05s ease;
+}
+
+.dpad__btn--up {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px 6px 0 0;
+}
+.dpad__btn--down {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 0 0 6px 6px;
+}
+.dpad__btn--left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 6px 0 0 6px;
+}
+.dpad__btn--right {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Núcleo central decorativo (cobre o cruzamento dos braços). */
+.dpad__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(180deg, #2c2c2c 0%, #0a0a0a 100%);
+  border: 2px solid #000;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.dpad__btn.is-pressed {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  color: #888;
+}
+
+/* ---- Botões de ação A/B (girados ~25deg como no GameBoy real) ---- */
+.action-buttons {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  transform: rotate(-25deg);
+  touch-action: none;
+}
+
+.btn-action {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #c04a6e, #6a0a3a 70%, #4a0728 100%);
+  border: 2px solid #000;
+  color: #f0e0d0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 3px 6px rgba(0, 0, 0, 0.4);
+  transition:
+    box-shadow 0.05s ease,
+    transform 0.05s ease;
+}
+
+.btn-action.is-pressed {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+  transform: translateY(1px);
+}
+
+/* ---- Botão START (pílula) + rótulo ---- */
+.start-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-start {
+  width: 62px;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%);
+  border: 2px solid #000;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 3px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.05s ease;
+}
+
+.btn-start.is-pressed {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.btn-start__label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 7px;
+  color: #3a2a1a;
+  letter-spacing: 1px;
+}
+
+/* ---- Mobile: GameBoy Advance deitado (somente paisagem) ---- */
+/* pointer: coarse (dedo) OU tela estreita -> modo GBA horizontal. */
+@media (pointer: coarse), (max-width: 768px) {
+  #app {
+    height: 100dvh;
+  }
+
+  /* Prompt de giro: oculto por padrão, exibido apenas em retrato (abaixo). */
+  #app::after {
+    content: none;
+  }
+
+  /* Corpo do GBA deitado: plástico cinza-creme arredondado, preenche a tela
+     com um pequeno respiro lateral. */
+  .device {
+    width: 100%;
+    height: 100%;
+    padding: 0 5%;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #d8d8cc 0%, #c4c4b8 55%, #b0b0a4 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* LED some no GBA (não faz parte do design original). */
+  .device::before {
+    content: none;
+  }
+
+  /* Tela: tamanho exato do palco 3:2, centralizada e sem barras laterais
+     escuras dentro do próprio painel. O plástico do aparelho vira a moldura. */
+  .device__screen {
+    position: absolute;
+    top: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 86%;
+    max-width: 98%;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #5a5a4a 0%, #4a4a3a 100%);
+    box-shadow:
+      inset 0 0 0 2px #2a2a20,
+      inset 0 3px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Palco: preenche todo o painel de tela, que já é 3:2. */
+  .device__screen .stage {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  /* Painel de controles: cobre o dispositivo por cima da tela, mas passa os
+     eventos adiante (pointer-events). Botões vão nas margens laterais, onde
+     há espaço de sobra na paisagem, sem invadir a tela 3:2 centralizada. */
+  .device__controls {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .dpad,
+  .action-buttons,
+  .start-wrap {
+    pointer-events: auto;
+  }
+
+  /* D-pad: canto inferior esquerdo, na margem do aparelho. */
+  .device__controls .dpad {
+    position: absolute;
+    bottom: 8%;
+    left: 4%;
+  }
+
+  /* A/B: canto inferior direito, na margem do aparelho. */
+  .device__controls .action-buttons {
+    position: absolute;
+    bottom: 8%;
+    right: 4%;
+    transform: none;
+  }
+
+  /* START: centro da base, entre D-pad e A/B. */
+  .device__controls .start-wrap {
+    position: absolute;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Controles maiores, encaixados nas laterais do aparelho. */
+  .device__controls .dpad {
+    width: 104px;
+    height: 104px;
+  }
+  .device__controls .dpad__btn,
+  .device__controls .dpad__center {
+    width: 36px;
+    height: 36px;
+  }
+  .device__controls .btn-action {
+    width: 50px;
+    height: 50px;
+    font-size: 15px;
+  }
+  /* Disposição em diamante (GBA): A no canto sup. direito, B no canto inf. esquerdo. */
+  .device__controls .btn-action--a {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .device__controls .btn-action--b {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+  /* Container grande o suficiente para manter os botões separados. */
+  .device__controls .action-buttons {
+    width: 100px;
+    height: 100px;
+  }
+  .device__controls .btn-start {
+    width: 64px;
+    height: 16px;
+  }
+  .device__controls .btn-start__label {
+    font-size: 8px;
+  }
+}
+
+/* ---- Retrato: o jogo só funciona em paisagem. Prompt para girar. ---- */
+@media (pointer: coarse) and (orientation: portrait), (max-width: 768px) and (orientation: portrait) {
+  .device {
+    display: none;
+  }
+  #app::after {
+    content: "↻ Gire o dispositivo para jogar";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    text-align: center;
+    font-family: "Press Start 2P", monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #e8e8dc;
+    background: linear-gradient(180deg, #2c2c30 0%, #18181b 100%);
+    border-radius: 16px;
+  }
 }

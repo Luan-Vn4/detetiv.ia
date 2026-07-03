@@ -16,10 +16,12 @@ import {
   unlockNextLevel,
 } from "./state";
 import type { Judgment } from "./types";
+import { createDeviceFrame } from "./ui/controls";
 import { createDialogue, type DialogueView } from "./ui/dialogue";
 import { createFeed } from "./ui/feed";
 import { createFeedback } from "./ui/feedback";
 import { buildHUD, updateHUD } from "./ui/hud";
+import { INPUT_LABEL, isTouch } from "./ui/input-labels";
 import { createOverworld } from "./ui/overworld";
 import {
   gameOverScreen,
@@ -43,7 +45,7 @@ const prompt = el("div", { class: "textbox", style: "display:none" }); // dica "
 const hud = buildHUD();
 const pauseLayer = el("div", { class: "pause-layer", style: "display:none" }); // overlay ESC
 stage.append(overworld.canvas, layer, hud, prompt, pauseLayer);
-app.append(stage);
+app.append(createDeviceFrame(stage));
 
 let dialogue: DialogueView | null = null;
 let lastT = performance.now();
@@ -57,10 +59,16 @@ const keys = new Set<string>();
 const MOVE = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyW", "KeyA", "KeyS", "KeyD"];
 const ACTION = ["Space", "Enter", "KeyE"];
 
+const ACTION_SCREENS: GameState["screen"][] = ["title", "levelup", "gameover", "win"];
+
 window.addEventListener("keydown", (e) => {
   if (e.code === "Escape" && !e.repeat) {
     e.preventDefault();
-    togglePause();
+    if (isTouch && ACTION_SCREENS.includes(state.screen)) {
+      onAction();
+    } else {
+      togglePause();
+    }
     return;
   }
   if (MOVE.includes(e.code) || ACTION.includes(e.code)) e.preventDefault();
@@ -188,6 +196,8 @@ async function startLevel(level: number): Promise<void> {
   state.alienation = 0;
   state.timeLeft = CONFIG.timerStart;
   state.solvedPairs = new Set();
+  state.lupeUsedThisLevel = false;
+  state.lupeHintShown = false;
   state.levelChallenges = await loadLevel(level);
   overworld.setLevel(level, state.levelChallenges);
   setScreen("overworld");
@@ -200,7 +210,21 @@ function startInteraction(pair: number): void {
   sfx.interact();
   dialogue = createDialogue(challenge, () => {
     dialogue = null;
-    setScreen("feed", createFeed(challenge, judge));
+    setScreen(
+      "feed",
+      createFeed(
+        challenge,
+        judge,
+        state.lupeUsedThisLevel,
+        () => {
+          state.lupeUsedThisLevel = true;
+        },
+        state.lupeHintShown,
+        () => {
+          state.lupeHintShown = true;
+        },
+      ),
+    );
   });
   setScreen("dialogue", dialogue.element);
 }
@@ -295,7 +319,7 @@ function loop(now: number): void {
     const pair = overworld.nearestInteractable(state.solvedPairs);
     if (pair !== null) {
       prompt.style.display = "block";
-      prompt.innerHTML = `<span class="speaker">CHEGUE PERTO</span>Aperte <b>ESPAÇO</b> para investigar a discussão.`;
+      prompt.innerHTML = `<span class="speaker">CHEGUE PERTO</span>Aperte <b>${INPUT_LABEL.action}</b> para investigar a discussão.`;
     } else {
       prompt.style.display = "none";
     }

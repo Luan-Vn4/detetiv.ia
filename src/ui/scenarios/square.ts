@@ -312,7 +312,7 @@ export function createSquare(ctx: CanvasRenderingContext2D, W: number, H: number
     // Base de parede arbustiva — separa o chão do fundo com sombra de junção.
     drawWallSurface(ctx, W, H, {
       topHeight: 14,
-      sideWidth: 10,
+      sideWidth: 4,
       wallColor: dark,
       shadowColor: "#1a2a14",
       trimColor: "#1a3a12",
@@ -322,13 +322,13 @@ export function createSquare(ctx: CanvasRenderingContext2D, W: number, H: number
     const drawBumps = (bx: number, by: number, horizontal: boolean) => {
       const len = horizontal ? W : H;
       for (let i = 0; i < len; i += 6) {
-        const r = 4;
+        const r = horizontal ? 4 : 2;
         ctx.beginPath();
         if (horizontal) {
           ctx.arc(i + 3, by + 4, r, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.arc(bx + 4, i + 3, r, 0, Math.PI * 2);
+          ctx.arc(bx + 2, i + 3, r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -336,7 +336,7 @@ export function createSquare(ctx: CanvasRenderingContext2D, W: number, H: number
     drawBumps(0, 0, true);
     drawBumps(0, H - 8, true);
     drawBumps(0, 0, false);
-    drawBumps(W - 8, 0, false);
+    drawBumps(W - 4, 0, false);
 
     ctx.fillStyle = light;
     const drawHighlights = (bx: number, by: number, horizontal: boolean) => {
@@ -352,7 +352,7 @@ export function createSquare(ctx: CanvasRenderingContext2D, W: number, H: number
     drawHighlights(0, 0, true);
     drawHighlights(0, H - 8, true);
     drawHighlights(0, 0, false);
-    drawHighlights(W - 8, 0, false);
+    drawHighlights(W - 4, 0, false);
 
     // Árvores decorativas nos cantos superiores (sempre atrás).
     if (hasAsset("props_nature")) {
@@ -530,6 +530,10 @@ export function createSquare(ctx: CanvasRenderingContext2D, W: number, H: number
   // ========================================================================
   function solids(): SolidRect[] {
     const result: SolidRect[] = [];
+    result.push({ x: 0, y: 0, w: W, h: 14 });
+    result.push({ x: 0, y: H - 14, w: W, h: 14 });
+    result.push({ x: 0, y: 0, w: 4, h: H });
+    result.push({ x: W - 4, y: 0, w: 4, h: H });
     for (const p of PROPS) {
       const fp = propFootprint(p.kind);
       result.push({ x: p.x + fp.x, y: p.y + fp.y, w: fp.w, h: fp.h });

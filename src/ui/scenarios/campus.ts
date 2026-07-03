@@ -262,7 +262,7 @@ export function createCampus(ctx: CanvasRenderingContext2D, W: number, H: number
     // Base de parede academica — elevacao com sombra sobre o gramado.
     drawWallSurface(ctx, W, H, {
       topHeight: 16,
-      sideWidth: 12,
+      sideWidth: 4,
       wallColor: "#5a3020",
       shadowColor: "#2a1a10",
       trimColor: "#4a2818",
@@ -271,8 +271,8 @@ export function createCampus(ctx: CanvasRenderingContext2D, W: number, H: number
     ctx.fillStyle = wallDark;
     ctx.fillRect(0, 0, W, 14);
     ctx.fillRect(0, H - 14, W, 14);
-    ctx.fillRect(0, 0, 10, H);
-    ctx.fillRect(W - 10, 0, 10, H);
+    ctx.fillRect(0, 0, 4, H);
+    ctx.fillRect(W - 4, 0, 4, H);
 
     // Padrão de tijolos nas fachadas superior e inferior.
     ctx.fillStyle = wallMain;
@@ -305,10 +305,10 @@ export function createCampus(ctx: CanvasRenderingContext2D, W: number, H: number
     drawDoor(W / 2 - 7, H - 14 + 2, false);
 
     // Hera subindo pelas quinas.
-    drawIvy(8, 0, 2, 14, ivy);
-    drawIvy(W - 10, 0, 2, 14, ivy);
-    drawIvy(8, H - 14, 2, 14, ivy);
-    drawIvy(W - 10, H - 14, 2, 14, ivy);
+    drawIvy(2, 0, 2, 14, ivy);
+    drawIvy(W - 4, 0, 2, 14, ivy);
+    drawIvy(2, H - 14, 2, 14, ivy);
+    drawIvy(W - 4, H - 14, 2, 14, ivy);
   }
 
   function drawArchWindow(
@@ -501,8 +501,8 @@ export function createCampus(ctx: CanvasRenderingContext2D, W: number, H: number
     const result: SolidRect[] = [];
     result.push({ x: 0, y: 0, w: W, h: 14 });
     result.push({ x: 0, y: H - 14, w: W, h: 14 });
-    result.push({ x: 0, y: 0, w: 10, h: H });
-    result.push({ x: W - 10, y: 0, w: 10, h: H });
+    result.push({ x: 0, y: 0, w: 4, h: H });
+    result.push({ x: W - 4, y: 0, w: 4, h: H });
 
     for (const p of PROPS) {
       const fp = propFootprint(p.kind);

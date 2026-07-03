@@ -6,6 +6,7 @@
 
 import type { Challenge } from "../types";
 import { el } from "../util";
+import { INPUT_LABEL } from "./input-labels";
 
 export interface DialogueView {
   element: HTMLElement;
@@ -21,7 +22,7 @@ export function createDialogue(challenge: Challenge, onDone: () => void): Dialog
   const box = el("div", { class: "textbox" }, [
     speaker,
     body,
-    el("span", { class: "hint" }, ["ESPAÇO ▶"]),
+    el("span", { class: "hint" }, [`${INPUT_LABEL.action} ▶`]),
   ]);
 
   function paint(): void {
